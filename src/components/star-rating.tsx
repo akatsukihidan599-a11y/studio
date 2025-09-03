@@ -16,14 +16,14 @@ const StarRating = ({ rating, className }: StarRatingProps) => {
     <div className={`flex items-center gap-2 ${className}`}>
       <div className="flex items-center gap-0.5">
         {[...Array(fullStars)].map((_, i) => (
-          <Star key={`full-${i}`} className="w-5 h-5 text-primary" fill="currentColor" />
+          <Star key={`full-${i}`} className="w-5 h-5 text-yellow-400" fill="currentColor" />
         ))}
-        {hasHalfStar && <StarHalf key="half" className="w-5 h-5 text-primary" fill="currentColor" />}
+        {hasHalfStar && <StarHalf key="half" className="w-5 h-5 text-yellow-400" fill="currentColor" />}
         {[...Array(emptyStars)].map((_, i) => (
-           <Star key={`empty-${i}`} className="w-5 h-5 text-muted-foreground/30" />
+           <Star key={`empty-${i}`} className="w-5 h-5 text-white/20" />
         ))}
       </div>
-       <span className="text-sm font-medium text-foreground">{rating.toFixed(1)}</span>
+       <span className="text-sm font-medium text-foreground/80">{rating.toFixed(1)}</span>
     </div>
   );
 };

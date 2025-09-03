@@ -12,9 +12,9 @@ interface AnimeCardProps {
 
 const AnimeCard = ({ anime }: AnimeCardProps) => {
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 bg-card">
+    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2 bg-white/5 backdrop-blur-lg border border-white/10 hover:border-primary/50">
       <CardHeader>
-        <CardTitle className="text-xl font-headline">{anime.title}</CardTitle>
+        <CardTitle className="text-xl font-bold">{anime.title}</CardTitle>
         <div className="flex items-center justify-between gap-2 text-sm pt-2">
           <Badge variant="secondary" className="font-sans">{anime.genre}</Badge>
           <Badge variant="outline" className="font-sans">Age: {anime.ageRating}</Badge>
@@ -22,7 +22,7 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
       </CardHeader>
       <CardContent className="p-6 pt-0 space-y-3 flex flex-col flex-grow">
         <StarRating rating={anime.rating} />
-        <CardDescription className="text-sm flex-grow pt-4 border-t border-border/50">
+        <CardDescription className="text-sm flex-grow pt-4 border-t border-border/50 text-foreground/80">
           {anime.description}
         </CardDescription>
       </CardContent>
