@@ -17,18 +17,21 @@ const genres = ["Action", "Romance", "Comedy", "Slice of Life", "Horror", "Fanta
 const ageRatings = ["10-14", "15-18", "18+"];
 
 const CardSkeleton = () => (
-  <Card className="w-full overflow-hidden">
-    <div className="p-6 space-y-4">
-      <Skeleton className="h-6 w-3/4" />
-      <div className="flex justify-between">
-        <Skeleton className="h-5 w-1/3" />
-        <Skeleton className="h-5 w-1/4" />
-      </div>
-      <Skeleton className="h-5 w-1/2" />
-      <Skeleton className="h-20 w-full" />
-      <Skeleton className="h-10 w-full" />
-    </div>
-  </Card>
+    <Card className="w-full overflow-hidden">
+        <div className="relative h-48 w-full">
+            <Skeleton className="h-full w-full" />
+        </div>
+        <div className="p-6 space-y-4">
+            <Skeleton className="h-6 w-3/4" />
+            <div className="flex justify-between">
+                <Skeleton className="h-5 w-1/3" />
+                <Skeleton className="h-5 w-1/4" />
+            </div>
+            <Skeleton className="h-5 w-1/2" />
+            <Skeleton className="h-20 w-full" />
+            <Skeleton className="h-10 w-full" />
+        </div>
+    </Card>
 );
 
 export default function Home() {
@@ -76,21 +79,23 @@ export default function Home() {
 
     setIsLoading(true);
     setShowResults(true);
-    try {
-      // Direct client-side call
-      const result = getAnimeRecommendations(genre, ageRating);
-      setRecommendations(result);
-    } catch (error) {
-      console.error("Error fetching recommendations:", error);
-      toast({
-        title: "An Error Occurred",
-        description: "Failed to get recommendations. Please try again.",
-        variant: "destructive",
-      });
-      setShowResults(false);
-    } finally {
-      setIsLoading(false);
-    }
+    // Simulate a short delay to show loading state
+    setTimeout(() => {
+        try {
+            const result = getAnimeRecommendations(genre, ageRating);
+            setRecommendations(result);
+        } catch (error) {
+            console.error("Error fetching recommendations:", error);
+            toast({
+                title: "An Error Occurred",
+                description: "Failed to get recommendations. Please try again.",
+                variant: "destructive",
+            });
+            setShowResults(false);
+        } finally {
+            setIsLoading(false);
+        }
+    }, 500);
   };
   
   const handleBackToSearch = () => {

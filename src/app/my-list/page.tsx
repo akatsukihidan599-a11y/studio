@@ -11,19 +11,23 @@ import { useToast } from '@/hooks/use-toast';
 import { Card } from '@/components/ui/card';
 
 const CardSkeleton = () => (
-  <Card className="w-full overflow-hidden">
-    <div className="p-6 space-y-4">
-      <Skeleton className="h-6 w-3/4" />
-      <div className="flex justify-between">
-        <Skeleton className="h-5 w-1/3" />
-        <Skeleton className="h-5 w-1/4" />
-      </div>
-      <Skeleton className="h-5 w-1/2" />
-      <Skeleton className="h-20 w-full" />
-      <Skeleton className="h-10 w-full" />
-    </div>
-  </Card>
+    <Card className="w-full overflow-hidden">
+        <div className="relative h-48 w-full">
+            <Skeleton className="h-full w-full" />
+        </div>
+        <div className="p-6 space-y-4">
+            <Skeleton className="h-6 w-3/4" />
+            <div className="flex justify-between">
+                <Skeleton className="h-5 w-1/3" />
+                <Skeleton className="h-5 w-1/4" />
+            </div>
+            <Skeleton className="h-5 w-1/2" />
+            <Skeleton className="h-20 w-full" />
+            <Skeleton className="h-10 w-full" />
+        </div>
+    </Card>
 );
+
 
 export default function MyListPage() {
   const [likedAnime, setLikedAnime] = useState<Anime[]>([]);

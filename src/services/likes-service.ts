@@ -2,7 +2,7 @@
 'use server';
 
 import { firestore } from '@/lib/firebase';
-import { collection, addDoc, getDocs, query, where, deleteDoc, doc, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, where, deleteDoc, doc, serverTimestamp, orderBy } from 'firebase/firestore';
 import type { Anime } from '@/lib/types';
 
 // This is a placeholder for user management. 
@@ -17,27 +17,28 @@ export async function addLikedAnime(anime: Anime) {
   
   // Use anime title as a pseudo-ID to check for existence
   const q = query(collection(firestore, 'userLikes'), where("userId", "==", userId), where("title", "==", anime.title));
-  const querySnapshot = await getDocs(q);
-
-  if (!querySnapshot.empty) {
-    console.warn("Anime already liked, not adding again.");
-    // Return the existing document ID if needed, or null
-    return querySnapshot.docs[0].id;
-  }
-
-  const animeData = {
-    userId,
-    title: anime.title,
-    imageURL: anime.imageURL,
-    genre: anime.genre,
-    ageRating: anime.ageRating,
-    rating: anime.rating,
-    description: anime.description,
-    malURL: anime.malURL,
-    dateAdded: serverTimestamp(),
-  };
-
+  
   try {
+    const querySnapshot = await getDocs(q);
+
+    if (!querySnapshot.empty) {
+      console.warn("Anime already liked, not adding again.");
+      // Return the existing document ID if needed, or null
+      return querySnapshot.docs[0].id;
+    }
+
+    const animeData = {
+      userId,
+      title: anime.title,
+      imageURL: anime.imageURL,
+      genre: anime.genre,
+      ageRating: anime.ageRating,
+      rating: anime.rating,
+      description: anime.description,
+      malURL: anime.malURL,
+      dateAdded: serverTimestamp(),
+    };
+
     const docRef = await addDoc(collection(firestore, 'userLikes'), animeData);
     console.log("Anime added with ID: ", docRef.id);
     return docRef.id;
@@ -61,7 +62,11 @@ export async function removeLikedAnime(docId: string) {
 export async function getLikedAnime(): Promise<Anime[]> {
   const userId = getUserId();
   console.log(`Fetching liked anime for user: ${userId}`);
-  const q = query(collection(firestore, 'userLikes'), where("userId", "==", userId));
+  const q = query(
+    collection(firestore, 'userLikes'), 
+    where("userId", "==", userId),
+    orderBy("dateAdded", "desc")
+  );
   
   try {
     const querySnapshot = await getDocs(q);
@@ -75,6 +80,10 @@ export async function getLikedAnime(): Promise<Anime[]> {
     return likedAnime;
   } catch (error) {
     console.error("Error fetching liked anime:", error);
+    // Suggest creating an index in the error message if applicable
+    if (error instanceof Error && error.message.includes('requires an index')) {
+        console.error("Firestore index required. Please create a composite index on 'userLikes' collection for fields 'userId' (ascending) and 'dateAdded' (descending).");
+    }
     throw new Error("Failed to fetch your list. Please try again.");
   }
 }

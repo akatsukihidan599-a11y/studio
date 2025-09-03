@@ -1,3 +1,5 @@
+
+import { memo } from 'react';
 import { Star, StarHalf } from 'lucide-react';
 
 interface StarRatingProps {
@@ -28,4 +30,5 @@ const StarRating = ({ rating, className }: StarRatingProps) => {
   );
 };
 
-export default StarRating;
+StarRating.displayName = "StarRating";
+export default memo(StarRating);
