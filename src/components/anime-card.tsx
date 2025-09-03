@@ -6,13 +6,15 @@ import { Badge } from "@/components/ui/badge";
 import StarRating from "@/components/star-rating";
 import type { Anime } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Heart } from "lucide-react";
 
 interface AnimeCardProps {
   anime: Anime;
+  isLiked: boolean;
+  onLikeToggle: (animeId: string, title: string) => void;
 }
 
-const AnimeCard = ({ anime }: AnimeCardProps) => {
+const AnimeCard = ({ anime, isLiked, onLikeToggle }: AnimeCardProps) => {
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl dark:hover:shadow-2xl hover:-translate-y-2 bg-card hover:border-primary/30 shadow-md dark:shadow-none">
       <CardHeader>
@@ -39,6 +41,16 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
             </Link>
           </Button>
         )}
+        <Button
+          variant="ghost"
+          size="icon"
+          className="rounded-full group"
+          onClick={() => onLikeToggle(anime.animeId, anime.title)}
+        >
+          <Heart 
+            className={`w-6 h-6 transition-all duration-300 ease-in-out group-hover:scale-110 ${isLiked ? 'text-red-500 fill-current' : 'text-muted-foreground'}`}
+          />
+        </Button>
       </CardFooter>
     </Card>
   );
