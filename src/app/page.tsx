@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -11,8 +11,6 @@ import AnimeCard from '@/components/anime-card';
 import { useToast } from "@/hooks/use-toast";
 import { Frown, Loader2, Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { likeAnime, unlikeAnime } from '@/services/likes-actions';
-import { listenToLikedAnime } from '@/services/likes-service';
 
 const genres = ["Action", "Romance", "Comedy", "Slice of Life", "Horror", "Fantasy", "Sci-Fi", "Thriller"];
 const ageRatings = ["10-14", "15-18", "18+"];
@@ -38,21 +36,8 @@ export default function Home() {
   const [recommendations, setRecommendations] = useState<Anime[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
-  const [likedAnimeIds, setLikedAnimeIds] = useState<Set<string>>(new Set());
   
   const { toast } = useToast();
-
-  useEffect(() => {
-    const unsubscribe = listenToLikedAnime(
-      (anime) => {
-        setLikedAnimeIds(new Set(anime.map(a => a.animeId)));
-      },
-      (err) => {
-        console.error("Error listening to liked anime:", err);
-      }
-    );
-    return () => unsubscribe();
-  }, []);
 
   const handleGetRecommendations = () => {
     if (!genre || !ageRating) {
@@ -89,45 +74,6 @@ export default function Home() {
     setGenre("");
     setAgeRating("");
   };
-
-  const handleLikeToggle = async (anime: Anime) => {
-    const isLiked = likedAnimeIds.has(anime.animeId);
-
-    const originalLikedIds = new Set(likedAnimeIds);
-    const newLikedIds = new Set(likedAnimeIds);
-    if (isLiked) {
-      newLikedIds.delete(anime.animeId);
-    } else {
-      newLikedIds.add(anime.animeId);
-    }
-    setLikedAnimeIds(newLikedIds);
-
-    try {
-      if (isLiked) {
-        await unlikeAnime(anime.animeId);
-        toast({
-          title: "Removed from Favorites",
-        });
-      } else {
-        await likeAnime(anime);
-        toast({
-          title: "Added to Favorites",
-        });
-      }
-    } catch (error) {
-      console.error("Failed to toggle like:", error);
-      toast({
-        title: "An Error Occurred",
-        description: "Failed to update your list. Please try again.",
-        variant: "destructive",
-      });
-      setLikedAnimeIds(originalLikedIds);
-    }
-  };
-
-  const isAnimeLiked = (animeId: string) => {
-    return likedAnimeIds.has(animeId);
-  }
 
   return (
     <main className="min-h-screen w-full flex flex-col items-center justify-start p-4 sm:p-6 lg:p-8">
@@ -202,8 +148,6 @@ export default function Home() {
                   <AnimeCard 
                     key={anime.animeId} 
                     anime={anime}
-                    isLiked={isAnimeLiked(anime.animeId)}
-                    onLikeToggle={() => handleLikeToggle(anime)}
                   />
                 ))}
               </div>
