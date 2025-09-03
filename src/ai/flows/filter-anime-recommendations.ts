@@ -28,7 +28,7 @@ const FilterAnimeRecommendationsInputSchema = z.object({
 });
 export type FilterAnimeRecommendationsInput = z.infer<typeof FilterAnimeRecommendationsInputSchema>;
 
-const FilterAnimeRecommendationsOutputSchema = z.array(AnimeSchema).describe('A list of exactly 3 anime recommendations.');
+const FilterAnimeRecommendationsOutputSchema = z.array(AnimeSchema).describe('A list of up to 3 anime recommendations.');
 export type FilterAnimeRecommendationsOutput = z.infer<typeof FilterAnimeRecommendationsOutputSchema>;
 
 export async function filterAnimeRecommendations(input: FilterAnimeRecommendationsInput): Promise<FilterAnimeRecommendationsOutput> {
@@ -39,14 +39,14 @@ const prompt = ai.definePrompt({
   name: 'filterAnimeRecommendationsPrompt',
   input: {schema: FilterAnimeRecommendationsInputSchema},
   output: {schema: FilterAnimeRecommendationsOutputSchema},
-  prompt: `You are an AI anime recommendation expert. Your job is to return a list of exactly 3 anime recommendations based on a given genre, age rating, and a list of available anime.
+  prompt: `You are an AI anime recommendation expert. Your job is to return a list of up to 3 anime recommendations based on a given genre, age rating, and a list of available anime.
 
 The recommendations should be sorted by rating in descending order.
 
-1.  First, select all anime that match BOTH the user's selected genre AND age rating.
+1.  Select all anime that exactly match the user's selected genre AND age rating. The genre match must be exact.
 2.  If you find 3 or more matches, return the top 3 highest-rated ones.
-3.  If you find fewer than 3 matches, include all of them in your result set. Then, to fill the remaining slots to reach a total of 3 recommendations, select the highest-rated anime that match the user's selected age rating, but are from ANY genre OTHER THAN the user's selected genre. Make sure not to include any anime you have already selected.
-4.  The final output MUST be a list containing exactly 3 anime.
+3.  If you find fewer than 3 matches, return all of them. Do not include anime from any other genre.
+4.  The final output must be a list containing only anime that strictly match the requested genre and age rating.
 
 Genre: {{{genre}}}
 Age Rating: {{{ageRating}}}

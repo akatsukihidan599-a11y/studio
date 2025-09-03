@@ -16,7 +16,6 @@ const ageRatings = ["10-14", "15-18", "18+"];
 
 const CardSkeleton = () => (
   <Card className="w-full overflow-hidden">
-    <Skeleton className="w-full aspect-[2/3]" />
     <div className="p-4 space-y-3">
       <Skeleton className="h-6 w-3/4" />
       <div className="flex justify-between">
