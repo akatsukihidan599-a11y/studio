@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { getLikedAnime, removeLikedAnime } from '@/services/likes-service';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
-import { Frown, Loader2 } from "lucide-react";
+import { Frown } from "lucide-react";
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { Card } from '@/components/ui/card';

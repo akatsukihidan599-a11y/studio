@@ -95,19 +95,28 @@ export default function Home() {
   const handleLikeToggle = async (anime: Anime) => {
     const alreadyLiked = likedAnime.get(anime.title);
     
-    if (alreadyLiked && alreadyLiked.id) {
-      await removeLikedAnime(alreadyLiked.id);
-      setLikedAnime(prev => {
-        const newMap = new Map(prev);
-        newMap.delete(anime.title);
-        return newMap;
+    try {
+      if (alreadyLiked && alreadyLiked.id) {
+        await removeLikedAnime(alreadyLiked.id);
+        setLikedAnime(prev => {
+          const newMap = new Map(prev);
+          newMap.delete(anime.title);
+          return newMap;
+        });
+        toast({ title: "Removed from My List", description: `${anime.title} has been removed from your list.` });
+      } else {
+        const newId = await addLikedAnime(anime);
+        const newLikedAnime = { ...anime, id: newId };
+        setLikedAnime(prev => new Map(prev).set(anime.title, newLikedAnime));
+        toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
+      }
+    } catch (error) {
+      console.error("Error toggling like:", error);
+      toast({
+          title: "An Error Occurred",
+          description: "Failed to update your list. Please try again.",
+          variant: "destructive",
       });
-      toast({ title: "Removed from My List", description: `${anime.title} has been removed from your list.` });
-    } else {
-      const newId = await addLikedAnime(anime);
-      const newLikedAnime = { ...anime, id: newId };
-      setLikedAnime(prev => new Map(prev).set(anime.title, newLikedAnime));
-      toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
     }
   };
 
