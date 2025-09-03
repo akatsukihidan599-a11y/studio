@@ -13,7 +13,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import SearchResults from "@/components/search-results";
 import SearchInput from "@/components/search-input";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -43,6 +43,9 @@ export default function Navbar() {
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-full max-w-xs pr-0">
+        <SheetHeader className="p-0 text-left">
+            <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+        </SheetHeader>
         <div className="flex h-full flex-col">
           <div className="flex items-center border-b pl-6 pr-6 pb-4">
             <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMobileMenuOpen(false)}>
