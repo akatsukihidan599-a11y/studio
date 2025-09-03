@@ -29,7 +29,7 @@ const AnimeCard = ({ anime, isLiked, onLikeToggle, onRemove }: AnimeCardProps) =
             className="absolute top-4 right-4 h-8 w-8 rounded-full"
             onClick={onLikeToggle}
           >
-            <Heart className={`h-5 w-5 ${isLiked ? 'text-red-500 fill-current' : 'text-muted-foreground'}`} />
+            <Heart className={`h-5 w-5 transition-colors ${isLiked ? 'text-red-500 fill-current' : 'text-muted-foreground'}`} />
             <span className="sr-only">Like</span>
           </Button>
         )}
