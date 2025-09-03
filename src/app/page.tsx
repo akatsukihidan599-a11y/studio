@@ -82,23 +82,21 @@ export default function Home() {
 
     setIsLoading(true);
     setShowResults(true);
-    // Simulate a short delay to show loading state
-    setTimeout(() => {
-        try {
-            const result = getAnimeRecommendations(genre, ageRating);
-            setRecommendations(result);
-        } catch (error) {
-            console.error("Error fetching recommendations:", error);
-            toast({
-                title: "An Error Occurred",
-                description: "Failed to get recommendations. Please try again.",
-                variant: "destructive",
-            });
-            setShowResults(false);
-        } finally {
-            setIsLoading(false);
-        }
-    }, 500);
+
+    try {
+        const result = getAnimeRecommendations(genre, ageRating);
+        setRecommendations(result);
+    } catch (error) {
+        console.error("Error fetching recommendations:", error);
+        toast({
+            title: "An Error Occurred",
+            description: "Failed to get recommendations. Please try again.",
+            variant: "destructive",
+        });
+        setShowResults(false);
+    } finally {
+        setIsLoading(false);
+    }
   };
   
   const handleBackToSearch = () => {
