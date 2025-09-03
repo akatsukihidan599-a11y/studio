@@ -10,7 +10,7 @@ import { getAnimeRecommendations } from '@/services/anime-service';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
 import { useToast } from "@/hooks/use-toast";
-import { Frown, Loader2, Search, ArrowLeft, Film } from 'lucide-react';
+import { Frown, Loader2, Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const genres = ["Action", "Romance", "Comedy", "Slice of Life", "Horror", "Fantasy", "Sci-Fi", "Thriller"];
@@ -32,7 +32,7 @@ const CardSkeleton = () => (
 );
 
 const GlassmorphicCard = ({ children, className }: { children: React.ReactNode, className?: string }) => (
-  <Card className={`bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl shadow-black/20 ${className}`}>
+  <Card className={`bg-card/80 backdrop-blur-lg border border-border/20 shadow-2xl shadow-black/20 ${className}`}>
     {children}
   </Card>
 );
@@ -82,12 +82,12 @@ export default function Home() {
 
   return (
     <main className="min-h-screen w-full flex flex-col items-center justify-start p-4 sm:p-6 lg:p-8">
-      <div className="w-full max-w-6xl mx-auto">
+      <div className="w-full max-w-6xl mx-auto pt-16">
         {!showResults ? (
           <div className="flex flex-col items-center text-center space-y-12">
             
-            <div className="max-w-3xl pt-16">
-                <h1 className="text-6xl md:text-8xl font-bold text-white z-10 mb-8">AniRecs</h1>
+            <div className="max-w-3xl">
+                <h1 className="text-6xl md:text-8xl font-bold text-foreground z-10 mb-8">AniRecs</h1>
                 <h2 className="text-3xl font-bold mb-4 text-center">Welcome to AniRecs!</h2>
                 <p className="text-muted-foreground text-lg text-center">
                   Discover your next favorite anime! Our recommendation system helps you find anime series and movies tailored to your preferred genre and age group. Simply select your favorite genre and age range to get personalized anime recommendations with ratings and descriptions.
@@ -140,7 +140,6 @@ export default function Home() {
             <div className="flex justify-between items-center mb-8">
               <h2 className="text-4xl font-bold tracking-tight">Your Recommendations</h2>
               <Button variant="outline" onClick={handleBackToSearch}>
-                <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to Search
               </Button>
             </div>
