@@ -84,7 +84,7 @@ export default function Home() {
             
             <div className="w-full">
               <Image 
-                src="https://picsum.photos/1200/400"
+                src="https://images.unsplash.com/photo-1613376023733-0a73315d9b06?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhbmltZXxlbnwwfHx8fDE3NTY5MDU0MzV8MA&ixlib=rb-4.1.0&q=80&w=1080"
                 alt="Anime banner"
                 width={1200}
                 height={400}
