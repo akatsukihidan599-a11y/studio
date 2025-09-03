@@ -34,7 +34,7 @@ const FilterAnimeRecommendationsOutputSchema = z.array(
     rating: z.number(),
     description: z.string(),
   })
-).describe('A list of up to 3 anime recommendations filtered by genre and age rating.');
+).describe('A list of exactly 3 anime recommendations.');
 export type FilterAnimeRecommendationsOutput = z.infer<typeof FilterAnimeRecommendationsOutputSchema>;
 
 export async function filterAnimeRecommendations(input: FilterAnimeRecommendationsInput): Promise<FilterAnimeRecommendationsOutput> {
@@ -45,10 +45,14 @@ const prompt = ai.definePrompt({
   name: 'filterAnimeRecommendationsPrompt',
   input: {schema: FilterAnimeRecommendationsInputSchema},
   output: {schema: FilterAnimeRecommendationsOutputSchema},
-  prompt: `You are an AI anime recommendation expert. You will receive a list of anime,
-a genre, and an age rating. Your job is to return a filtered list of up to 3 of the highest-rated anime that match
-the provided genre and age rating. The returned list should be sorted by rating in descending order.
-If there are no anime that match both the genre and age rating, return an empty list.
+  prompt: `You are an AI anime recommendation expert. Your job is to return a list of exactly 3 anime recommendations based on a given genre, age rating, and a list of available anime.
+
+The recommendations should be sorted by rating in descending order.
+
+1.  First, select all anime that match BOTH the user's selected genre AND age rating.
+2.  If you find 3 or more matches, return the top 3 highest-rated ones.
+3.  If you find fewer than 3 matches, include all of them in your result set. Then, to fill the remaining slots to reach a total of 3 recommendations, select the highest-rated anime that match the user's selected age rating, but are from ANY genre OTHER THAN the user's selected genre. Make sure not to include any anime you have already selected.
+4.  The final output MUST be a list containing exactly 3 anime.
 
 Genre: {{{genre}}}
 Age Rating: {{{ageRating}}}
