@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -80,10 +81,22 @@ export default function Home() {
       <div className="w-full max-w-6xl mx-auto pt-16">
         {!showResults ? (
           <div className="flex flex-col items-center text-center space-y-12">
+            
+            <div className="w-full">
+              <Image 
+                src="https://picsum.photos/1200/400"
+                alt="Anime banner"
+                width={1200}
+                height={400}
+                className="rounded-lg shadow-lg object-cover w-full h-auto"
+                data-ai-hint="anime banner"
+              />
+            </div>
+
             <div className="flex flex-col items-center text-center max-w-2xl space-y-4">
-                <h1 className="text-5xl md:text-6xl font-bold tracking-tighter">Find Your Next Favorite Anime</h1>
+                <h1 className="text-5xl md:text-6xl font-bold tracking-tighter">Welcome to AniRecs</h1>
                 <p className="text-lg text-muted-foreground">
-                  Get personalized recommendations based on your favorite genre and age group.
+                    Discover your next favorite anime! Our recommendation system helps you find anime series and movies tailored to your preferred genre and age group. Simply select your favorite genre and age range to get personalized anime recommendations with ratings and descriptions.
                 </p>
             </div>
 
