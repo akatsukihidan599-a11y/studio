@@ -2,7 +2,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { getLikedAnime, removeLikedAnime, listenToLikedAnime } from '@/services/likes-service';
+import { listenToLikedAnime } from '@/services/likes-service';
+import { removeLikedAnime } from '@/services/likes-actions';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
 import { Frown, Loader2 } from "lucide-react";
