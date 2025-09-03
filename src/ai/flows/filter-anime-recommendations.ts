@@ -10,6 +10,8 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import type { Anime } from '@/lib/types';
+import { animeList } from '@/lib/anime-data';
 
 const AnimeSchema = z.object({
   title: z.string(),
@@ -24,22 +26,25 @@ const AnimeSchema = z.object({
 const FilterAnimeRecommendationsInputSchema = z.object({
   genre: z.string().describe('The genre of anime to filter by.'),
   ageRating: z.string().describe('The age rating of anime to filter by (10-14, 15-18, or 18+).'),
-  animeList: z.array(AnimeSchema).describe('A list of anime to filter.'),
 });
 export type FilterAnimeRecommendationsInput = z.infer<typeof FilterAnimeRecommendationsInputSchema>;
 
-const FilterAnimeRecommendationsOutputSchema = z.array(AnimeSchema).describe('A list of exactly 3 anime recommendations.');
+const FilterAnimeRecommendationsOutputSchema = z.array(AnimeSchema).describe('A list of up to 3 anime recommendations.');
 export type FilterAnimeRecommendationsOutput = z.infer<typeof FilterAnimeRecommendationsOutputSchema>;
 
 export async function filterAnimeRecommendations(input: FilterAnimeRecommendationsInput): Promise<FilterAnimeRecommendationsOutput> {
   return filterAnimeRecommendationsFlow(input);
 }
 
+const RecommendationTitlesSchema = z.object({
+  titles: z.array(z.string()).describe('A list of up to 3 anime titles.'),
+});
+
 const prompt = ai.definePrompt({
   name: 'filterAnimeRecommendationsPrompt',
-  input: {schema: FilterAnimeRecommendationsInputSchema},
-  output: {schema: FilterAnimeRecommendationsOutputSchema},
-  prompt: `You are an AI anime recommendation expert. Your job is to return a list of exactly 3 anime recommendations from the provided list based on a given genre and age rating.
+  input: {schema: FilterAnimeRecommendationsInputSchema.extend({ animeList: z.array(AnimeSchema) })},
+  output: {schema: RecommendationTitlesSchema},
+  prompt: `You are an AI anime recommendation expert. Your job is to return a list of up to 3 anime titles from the provided list that best match the given genre and age rating.
 
 Only return anime that strictly match the provided genre and age rating. Sort the results by rating in descending order.
 
@@ -48,7 +53,7 @@ Age Rating: {{{ageRating}}}
 
 Here is the list of anime to filter from:
 {{#each animeList}}
-- Title: {{this.title}}, Genre: {{this.genre}}, Age Rating: {{this.ageRating}}, Rating: {{this.rating}}, Description: {{this.description}}, Image URL: {{this.imageURL}}, MAL URL: {{this.malURL}}
+- Title: {{this.title}}, Genre: {{this.genre}}, Age Rating: {{this.ageRating}}, Rating: {{this.rating}}
 {{/each}}`,
 });
 
@@ -58,21 +63,23 @@ const filterAnimeRecommendationsFlow = ai.defineFlow(
     inputSchema: FilterAnimeRecommendationsInputSchema,
     outputSchema: FilterAnimeRecommendationsOutputSchema,
   },
-  async (input, streamingCallback) => {
-    const maxRetries = 3;
-    for (let i = 0; i < maxRetries; i++) {
-      try {
-        const {output} = await prompt(input);
-        return output!;
-      } catch (e) {
-        if (i < maxRetries - 1) {
-          await new Promise(resolve => setTimeout(resolve, 2000)); // Wait 2 seconds before retrying
-        } else {
-          throw e;
-        }
-      }
+  async (input) => {
+    const relevantAnime = animeList.filter(anime => anime.genre === input.genre && anime.ageRating === input.ageRating);
+    
+    if (relevantAnime.length === 0) {
+      return [];
     }
-    // Should be unreachable
-    return [];
+
+    const { output } = await prompt({ ...input, animeList: relevantAnime });
+    
+    if (!output || !output.titles) {
+      return [];
+    }
+
+    const recommendedAnime = output.titles
+      .map(title => animeList.find(anime => anime.title === title))
+      .filter((anime): anime is Anime => !!anime);
+      
+    return recommendedAnime;
   }
 );
