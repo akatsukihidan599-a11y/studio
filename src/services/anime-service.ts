@@ -1,5 +1,3 @@
-'use server';
-
 /**
  * @fileOverview A service for interacting with anime data.
  *
@@ -9,7 +7,7 @@
 import type { Anime } from '@/lib/types';
 import { animeList } from '@/lib/anime-data';
 
-export async function getAnimeRecommendations(genre: string, ageRating: string): Promise<Anime[]> {
+export function getAnimeRecommendations(genre: string, ageRating: string): Anime[] {
   
   const recommendations = animeList
     .filter(anime => anime.genre === genre && anime.ageRating === ageRating)

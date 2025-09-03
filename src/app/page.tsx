@@ -64,7 +64,7 @@ export default function Home() {
     fetchLikedAnime();
   }, [fetchLikedAnime]);
 
-  const handleGetRecommendations = async () => {
+  const handleGetRecommendations = () => {
     if (!genre || !ageRating) {
       toast({
         title: "Selection Incomplete",
@@ -77,7 +77,8 @@ export default function Home() {
     setIsLoading(true);
     setShowResults(true);
     try {
-      const result = await getAnimeRecommendations(genre, ageRating);
+      // Direct client-side call
+      const result = getAnimeRecommendations(genre, ageRating);
       setRecommendations(result);
     } catch (error) {
       console.error("Error fetching recommendations:", error);
