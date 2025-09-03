@@ -4,6 +4,6 @@ export interface Anime {
   ageRating: string;
   rating: number;
   description: string;
-  imageURL?: string;
+  imageURL: string;
   malURL?: string;
 }

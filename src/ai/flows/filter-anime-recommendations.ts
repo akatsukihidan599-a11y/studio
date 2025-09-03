@@ -17,6 +17,7 @@ const AnimeSchema = z.object({
   ageRating: z.string(),
   rating: z.number(),
   description: z.string(),
+  imageURL: z.string(),
   malURL: z.string().optional(),
 });
 
@@ -52,7 +53,7 @@ Age Rating: {{{ageRating}}}
 
 Here is the list of anime to filter from:
 {{#each animeList}}
-- Title: {{this.title}}, Genre: {{this.genre}}, Age Rating: {{this.ageRating}}, Rating: {{this.rating}}, Description: {{this.description}}, MAL URL: {{this.malURL}}
+- Title: {{this.title}}, Genre: {{this.genre}}, Age Rating: {{this.ageRating}}, Rating: {{this.rating}}, Description: {{this.description}}, Image URL: {{this.imageURL}}, MAL URL: {{this.malURL}}
 {{/each}}`,
 });
 

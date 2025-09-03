@@ -15,8 +15,9 @@ const genres = ["Action", "Romance", "Comedy", "Slice of Life", "Horror", "Drama
 const ageRatings = ["10-14", "15-18", "18+"];
 
 const CardSkeleton = () => (
-  <div className="w-full">
-    <div className="p-4 space-y-3 bg-card rounded-lg h-full">
+  <Card className="w-full overflow-hidden">
+    <Skeleton className="w-full aspect-[2/3]" />
+    <div className="p-4 space-y-3">
       <Skeleton className="h-6 w-3/4" />
       <div className="flex justify-between">
         <Skeleton className="h-5 w-1/3" />
@@ -24,8 +25,9 @@ const CardSkeleton = () => (
       </div>
       <Skeleton className="h-5 w-1/2" />
       <Skeleton className="h-12 w-full" />
+      <Skeleton className="h-9 w-full" />
     </div>
-  </div>
+  </Card>
 );
 
 export default function Home() {
@@ -134,7 +136,7 @@ export default function Home() {
                 {[...Array(3)].map((_, i) => <CardSkeleton key={i} />)}
               </div>
             ) : recommendations.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {recommendations.map((anime) => <AnimeCard key={anime.title} anime={anime} />)}
               </div>
             ) : (
