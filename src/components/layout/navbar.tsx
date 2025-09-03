@@ -46,8 +46,8 @@ export default function Navbar() {
                   <span className="sr-only">Home</span>
               </Button>
             </a>
-            <Link href="/my-list" passHref>
-                <Button variant="ghost" size="icon">
+            <Link href="/my-list">
+                <Button variant="ghost" size="icon" aria-label="My List">
                     <Heart className="h-5 w-5" />
                     <span className="sr-only">My List</span>
                 </Button>
