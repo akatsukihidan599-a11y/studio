@@ -24,7 +24,7 @@ export default function Navbar() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Clapperboard className="h-6 w-6" />
             <span className="hidden font-bold sm:inline-block">
-              Home
+              AniRecs
             </span>
           </Link>
           <nav className="flex items-center gap-6 text-sm">
