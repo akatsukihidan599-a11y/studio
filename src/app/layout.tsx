@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Anime Suggester',
+  title: 'AniRecs',
   description: 'Get AI-powered anime recommendations based on your preferences.',
 };
 
