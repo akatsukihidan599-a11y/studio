@@ -91,7 +91,7 @@ const SearchResults = ({ query, onClose }: SearchResultsProps) => {
                 <div key={anime.mal_id} className="flex flex-col sm:flex-row gap-6 py-6">
                     <div className="w-full sm:w-1/4 flex-shrink-0">
                         <Image
-                            src={anime.images.jpg.large_image_url}
+                            src={anime.images.jpg.image_url}
                             alt={anime.title}
                             width={225}
                             height={320}
