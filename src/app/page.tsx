@@ -3,16 +3,25 @@
 
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Card, CardContent } from "@/components/ui/card";
 import { getAnimeRecommendations } from '@/services/anime-service';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
 import { useToast } from "@/hooks/use-toast";
-import { Frown, Loader2, Search } from 'lucide-react';
+import { Frown, Loader2, ArrowRight, Swords, Heart, Laugh, Coffee, Ghost, Sparkles, Rocket, Film } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
 
-const genres = ["Action", "Romance", "Comedy", "Slice of Life", "Horror", "Fantasy", "Sci-Fi", "Thriller"];
+const genres = [
+  { name: "Action", icon: <Swords className="w-8 h-8" /> },
+  { name: "Romance", icon: <Heart className="w-8 h-8" /> },
+  { name: "Comedy", icon: <Laugh className="w-8 h-8" /> },
+  { name: "Slice of Life", icon: <Coffee className="w-8 h-8" /> },
+  { name: "Horror", icon: <Ghost className="w-8 h-8" /> },
+  { name: "Fantasy", icon: <Sparkles className="w-8 h-8" /> },
+  { name: "Sci-Fi", icon: <Rocket className="w-8 h-8" /> },
+  { name: "Thriller", icon: <Film className="w-8 h-8" /> },
+];
 const ageRatings = ["10-14", "15-18", "18+"];
 
 const CardSkeleton = () => (
@@ -31,8 +40,8 @@ const CardSkeleton = () => (
 );
 
 export default function Home() {
-  const [genre, setGenre] = useState("");
-  const [ageRating, setAgeRating] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("");
+  const [selectedAgeRating, setSelectedAgeRating] = useState("");
   const [recommendations, setRecommendations] = useState<Anime[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
@@ -40,7 +49,7 @@ export default function Home() {
   const { toast } = useToast();
 
   const handleGetRecommendations = () => {
-    if (!genre || !ageRating) {
+    if (!selectedGenre || !selectedAgeRating) {
       toast({
         title: "Selection Incomplete",
         description: "Please select both a genre and an age rating.",
@@ -53,7 +62,7 @@ export default function Home() {
     setShowResults(true);
 
     try {
-        const result = getAnimeRecommendations(genre, ageRating);
+        const result = getAnimeRecommendations(selectedGenre, selectedAgeRating);
         setRecommendations(result);
     } catch (error) {
         console.error("Error fetching recommendations:", error);
@@ -71,63 +80,80 @@ export default function Home() {
   const handleBackToSearch = () => {
     setShowResults(false);
     setRecommendations([]);
-    setGenre("");
-    setAgeRating("");
+    setSelectedGenre("");
+    setSelectedAgeRating("");
   };
 
   return (
-    <main className="min-h-screen w-full flex flex-col items-center justify-start p-4 sm:p-6 lg:p-8">
-      <div className="w-full max-w-6xl mx-auto pt-16">
+    <main className="min-h-screen w-full flex flex-col items-center justify-start p-4 sm:p-6 lg:p-8 selection:bg-primary/20">
+      <div className="w-full max-w-7xl mx-auto pt-16">
         {!showResults ? (
-          <div className="flex flex-col items-center text-center space-y-12">
-            <div className="flex flex-col items-center text-center max-w-4xl">
-                <h1 className="text-6xl font-bold text-foreground z-10 text-center mb-6">AniRecs</h1>
-                <h2 className="text-3xl font-bold mb-4">Welcome to AniRecs!</h2>
-                <p className="text-muted-foreground text-lg">
-                  Discover your next favorite anime! Our recommendation system helps you find anime series and movies tailored to your preferred genre and age group. Simply select your favorite genre and age range to get personalized anime recommendations with ratings and descriptions.
+          <div className="flex flex-col items-center text-center space-y-16">
+            <div className="flex flex-col items-center text-center max-w-4xl space-y-4 z-10">
+                <h1 className="text-5xl md:text-7xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-500 to-pink-500 animate-gradient-x">AniRecs</h1>
+                <p className="text-lg md:text-xl text-muted-foreground max-w-2xl">
+                  Tired of endless scrolling? Discover your next favorite anime with personalized recommendations tailored just for you.
                 </p>
             </div>
 
-            <Card className="w-full max-w-3xl shadow-lg">
-              <CardHeader>
-                <CardTitle className="text-2xl font-semibold">Find Your Perfect Anime</CardTitle>
-                <CardDescription>
-                  Select a genre and age rating to get started.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <Select value={genre} onValueChange={setGenre}>
-                      <SelectTrigger aria-label="Select genre" className="h-12 text-base">
-                        <SelectValue placeholder="Select a genre" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {genres.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <Select value={ageRating} onValueChange={setAgeRating}>
-                      <SelectTrigger aria-label="Select age rating" className="h-12 text-base">
-                        <SelectValue placeholder="Select an age group" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {ageRatings.map(ar => <SelectItem key={ar} value={ar}>{ar}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                  </div>
+            <div className="w-full max-w-5xl space-y-12">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold mb-6">1. Select a Genre</h2>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                  {genres.map(genre => (
+                    <Card 
+                      key={genre.name}
+                      onClick={() => setSelectedGenre(genre.name)}
+                      className={cn(
+                        "p-4 flex flex-col items-center justify-center gap-3 rounded-xl cursor-pointer transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 hover:border-primary/50",
+                        selectedGenre === genre.name ? "bg-primary/10 border-primary shadow-lg ring-2 ring-primary" : "bg-card/50"
+                      )}
+                    >
+                      <div className={cn("transition-colors", selectedGenre === genre.name ? "text-primary" : "text-foreground/80")}>
+                        {genre.icon}
+                      </div>
+                      <span className="font-semibold text-base md:text-lg">{genre.name}</span>
+                    </Card>
+                  ))}
                 </div>
-                <Button onClick={handleGetRecommendations} disabled={isLoading} size="lg" className="w-full h-12 text-lg font-bold">
-                  {isLoading ? (
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  ) : (
-                    <Search className="mr-2 h-5 w-5" />
-                  )}
-                  Get Recommendations
-                </Button>
-              </CardContent>
-            </Card>
+              </div>
+
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold mb-6">2. Select an Age Group</h2>
+                <div className="grid grid-cols-3 gap-4 md:gap-6">
+                   {ageRatings.map(age => (
+                    <Card
+                      key={age}
+                      onClick={() => setSelectedAgeRating(age)}
+                      className={cn(
+                        "p-4 flex items-center justify-center rounded-xl cursor-pointer transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 hover:border-primary/50",
+                        selectedAgeRating === age ? "bg-primary/10 border-primary shadow-lg ring-2 ring-primary" : "bg-card/50"
+                      )}
+                    >
+                      <span className="font-bold text-lg md:text-xl tracking-wider">{age}</span>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-4">
+                 <Button 
+                   onClick={handleGetRecommendations} 
+                   disabled={isLoading} 
+                   size="lg" 
+                   className="w-full max-w-md mx-auto h-16 text-xl font-bold rounded-full transition-all duration-300 ease-in-out bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white shadow-lg hover:shadow-xl transform hover:scale-105 disabled:opacity-50 animate-pulse-slow"
+                 >
+                   {isLoading ? (
+                     <Loader2 className="mr-2 h-6 w-6 animate-spin" />
+                   ) : (
+                     <>
+                       Get Recommendations
+                       <ArrowRight className="ml-2 h-6 w-6" />
+                     </>
+                   )}
+                 </Button>
+              </div>
+            </div>
           </div>
         ) : (
           <div>
