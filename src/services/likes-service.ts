@@ -2,7 +2,7 @@
 'use server';
 
 import { firestore } from '@/lib/firebase';
-import { collection, addDoc, getDocs, query, where, deleteDoc, doc, serverTimestamp, getDocsFromServer } from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, where, deleteDoc, doc, serverTimestamp } from 'firebase/firestore';
 import type { Anime } from '@/lib/types';
 
 // This is a placeholder for user management. 
@@ -17,7 +17,7 @@ export async function addLikedAnime(anime: Anime) {
   
   // Use anime title as a pseudo-ID to check for existence
   const q = query(collection(firestore, 'userLikes'), where("userId", "==", userId), where("title", "==", anime.title));
-  const querySnapshot = await getDocsFromServer(q);
+  const querySnapshot = await getDocs(q);
 
   if (!querySnapshot.empty) {
     console.warn("Anime already liked, not adding again.");
