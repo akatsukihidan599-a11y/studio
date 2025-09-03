@@ -94,14 +94,6 @@ export default function Home() {
                  className="object-cover"
                />
                <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center">
-                  <Image
-                    src="https://cdn.myanimelist.net/images/anime/13/17405.jpg"
-                    alt="Featured Anime"
-                    width={200}
-                    height={300}
-                    data-ai-hint="anime character"
-                    className="object-contain rounded-lg shadow-2xl"
-                  />
                </div>
             </div>
             
