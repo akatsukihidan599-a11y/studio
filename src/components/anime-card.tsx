@@ -5,6 +5,7 @@ import StarRating from "@/components/star-rating";
 import type { Anime } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Heart, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface AnimeCardProps {
   anime: Anime;
