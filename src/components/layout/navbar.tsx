@@ -40,11 +40,13 @@ export default function Navbar() {
             </div>
           </div>
           <nav className="flex items-center">
-            <Link href="/" passHref>
+            <Link href="/" passHref legacyBehavior>
+              <a aria-label="Home">
                 <Button variant="ghost" size="icon">
                     <Home className="h-5 w-5" />
                     <span className="sr-only">Home</span>
                 </Button>
+              </a>
             </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
