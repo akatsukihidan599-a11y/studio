@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -40,18 +40,29 @@ export default function Home() {
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
 
-  useEffect(() => {
-    const fetchLiked = async () => {
+  const fetchLikedAnime = useCallback(async () => {
+    try {
       const liked = await getLikedAnime();
       const likedMap = new Map<string, Anime>();
       liked.forEach(anime => {
-        // Use title as the key for quick lookups
-        likedMap.set(anime.title, anime);
+        if(anime.title) {
+          likedMap.set(anime.title, anime);
+        }
       });
       setLikedAnime(likedMap);
-    };
-    fetchLiked();
-  }, []);
+    } catch (error) {
+      console.error("Failed to fetch liked anime:", error);
+      toast({
+        title: "Could not fetch your list",
+        description: "There was a problem fetching your liked anime. Please refresh the page.",
+        variant: "destructive"
+      });
+    }
+  }, [toast]);
+
+  useEffect(() => {
+    fetchLikedAnime();
+  }, [fetchLikedAnime]);
 
   const handleGetRecommendations = async () => {
     if (!genre || !ageRating) {
@@ -98,6 +109,7 @@ export default function Home() {
     try {
       if (alreadyLiked && alreadyLiked.id) {
         await removeLikedAnime(alreadyLiked.id);
+        // Optimistically update UI
         setLikedAnime(prev => {
           const newMap = new Map(prev);
           newMap.delete(anime.title);
@@ -107,6 +119,7 @@ export default function Home() {
       } else {
         const newId = await addLikedAnime(anime);
         const newLikedAnime = { ...anime, id: newId };
+        // Optimistically update UI
         setLikedAnime(prev => new Map(prev).set(anime.title, newLikedAnime));
         toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
       }
@@ -117,6 +130,8 @@ export default function Home() {
           description: "Failed to update your list. Please try again.",
           variant: "destructive",
       });
+       // Revert optimistic update on error
+      await fetchLikedAnime();
     }
   };
 
@@ -126,7 +141,7 @@ export default function Home() {
         {!showResults ? (
           <div className="flex flex-col items-center text-center space-y-12">
             <div className="flex flex-col items-center text-center max-w-4xl">
-                <h1 className="text-5xl font-bold text-foreground z-10 text-center mb-6">AniRecs</h1>
+                <h1 className="text-6xl font-bold text-foreground z-10 text-center mb-6">AniRecs</h1>
                 <h2 className="text-3xl font-bold mb-4">Welcome to AniRecs!</h2>
                 <p className="text-muted-foreground text-lg">
                   Discover your next favorite anime! Our recommendation system helps you find anime series and movies tailored to your preferred genre and age group. Simply select your favorite genre and age range to get personalized anime recommendations with ratings and descriptions.

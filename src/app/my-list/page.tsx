@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { getLikedAnime, removeLikedAnime } from '@/services/likes-service';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
@@ -30,31 +30,32 @@ export default function MyListPage() {
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
 
-  useEffect(() => {
-    const fetchLiked = async () => {
-      setIsLoading(true);
-      try {
-        const liked = await getLikedAnime();
-        setLikedAnime(liked);
-      } catch (error) {
-        console.error("Error fetching liked anime:", error);
-        toast({
-          title: "An Error Occurred",
-          description: "Failed to load your list. Please try again.",
-          variant: "destructive",
-        });
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchLiked();
+  const fetchLiked = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const liked = await getLikedAnime();
+      setLikedAnime(liked);
+    } catch (error) {
+      console.error("Error fetching liked anime:", error);
+      toast({
+        title: "An Error Occurred",
+        description: "Failed to load your list. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   }, [toast]);
+
+  useEffect(() => {
+    fetchLiked();
+  }, [fetchLiked]);
 
   const handleRemove = async (anime: Anime) => {
     if (!anime.id) return;
     try {
       await removeLikedAnime(anime.id);
-      setLikedAnime(likedAnime.filter(a => a.id !== anime.id));
+      setLikedAnime(prevLikedAnime => prevLikedAnime.filter(a => a.id !== anime.id));
       toast({ title: "Removed from My List", description: `${anime.title} has been removed.` });
     } catch (error) {
       console.error("Error removing anime:", error);
@@ -80,7 +81,6 @@ export default function MyListPage() {
               <AnimeCard
                 key={anime.id}
                 anime={anime}
-                isLiked={true}
                 onRemove={() => handleRemove(anime)}
               />
             ))}
