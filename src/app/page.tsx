@@ -90,14 +90,18 @@ export default function Home() {
                  src="https://picsum.photos/1200/400"
                  alt="Anime Banner"
                  fill
-                 data-ai-hint="anime landscape"
+                 data-ai-hint="anime action"
                  className="object-cover"
                />
                <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center">
-                   <div className="inline-flex items-center justify-center p-3 bg-primary/20 rounded-full mb-4 border border-primary/30">
-                      <Film className="w-10 h-10 text-primary" />
-                  </div>
-                  <h1 className="text-5xl md:text-7xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-pink-500">AniRecs</h1>
+                  <Image
+                    src="https://cdn.myanimelist.net/images/anime/13/17405.jpg"
+                    alt="Featured Anime"
+                    width={200}
+                    height={300}
+                    data-ai-hint="anime character"
+                    className="object-contain rounded-lg shadow-2xl"
+                  />
                </div>
             </div>
             
@@ -181,4 +185,3 @@ export default function Home() {
     </main>
   );
 }
-
