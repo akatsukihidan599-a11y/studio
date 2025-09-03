@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -40,8 +40,11 @@ export default function Home() {
   const [recommendations, setRecommendations] = useState<Anime[]>([]);
   const [likedAnime, setLikedAnime] = useState<Map<string, Anime>>(new Map());
   const [isLoading, setIsLoading] = useState(false);
+  const [isLiking, setIsLiking] = useState<Set<string>>(new Set());
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
+  
+  const likeDebounceTimeout = useRef<NodeJS.Timeout | null>(null);
 
   const fetchLikedAnime = useCallback(async () => {
     try {
@@ -109,44 +112,58 @@ export default function Home() {
     return likedAnime.has(animeTitle);
   }
 
-  const handleLikeToggle = async (anime: Anime) => {
+  const handleLikeToggle = (anime: Anime) => {
+    if (isLiking.has(anime.title)) return; // Prevent multiple clicks
+
+    if (likeDebounceTimeout.current) {
+        clearTimeout(likeDebounceTimeout.current);
+    }
+
+    setIsLiking(prev => new Set(prev).add(anime.title));
+
     const originalLikedAnime = new Map(likedAnime);
     const alreadyLiked = originalLikedAnime.get(anime.title);
 
-    // Optimistic UI update
     const newLikedMap = new Map(originalLikedAnime);
     if (alreadyLiked) {
       newLikedMap.delete(anime.title);
     } else {
-      newLikedMap.set(anime.title, { ...anime, id: 'temp-id' }); // Use a temporary ID
+      newLikedMap.set(anime.title, { ...anime, id: 'temp-id' });
     }
     setLikedAnime(newLikedMap);
-    
-    try {
-      if (alreadyLiked && alreadyLiked.id) {
-        await removeLikedAnime(alreadyLiked.id);
-        toast({ title: "Removed from My List", description: `${anime.title} has been removed from your list.` });
-      } else {
-        const newId = await addLikedAnime(anime);
-        // After successful add, update the map with the real ID
-        setLikedAnime(prev => {
-            const finalMap = new Map(prev);
-            const newLikedAnime = { ...anime, id: newId };
-            finalMap.set(anime.title, newLikedAnime);
-            return finalMap;
+
+    likeDebounceTimeout.current = setTimeout(async () => {
+      try {
+        if (alreadyLiked && alreadyLiked.id) {
+          await removeLikedAnime(alreadyLiked.id);
+          toast({ title: "Removed from My List", description: `${anime.title} has been removed from your list.` });
+        } else {
+          const newId = await addLikedAnime(anime);
+          // After successful add, update the map with the real ID
+          setLikedAnime(prev => {
+              const finalMap = new Map(prev);
+              const newLikedAnime = { ...anime, id: newId };
+              finalMap.set(anime.title, newLikedAnime);
+              return finalMap;
+          });
+          toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
+        }
+      } catch (error) {
+        console.error("Error toggling like:", error);
+        toast({
+            title: "An Error Occurred",
+            description: "Failed to update your list. Please try again.",
+            variant: "destructive",
         });
-        toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
+        setLikedAnime(originalLikedAnime);
+      } finally {
+        setIsLiking(prev => {
+            const newSet = new Set(prev);
+            newSet.delete(anime.title);
+            return newSet;
+        });
       }
-    } catch (error) {
-      console.error("Error toggling like:", error);
-      toast({
-          title: "An Error Occurred",
-          description: "Failed to update your list. Please try again.",
-          variant: "destructive",
-      });
-      // Revert optimistic update on error
-      setLikedAnime(originalLikedAnime);
-    }
+    }, 500); // 500ms debounce delay
   };
 
   return (

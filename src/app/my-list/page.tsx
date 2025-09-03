@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
-import { getLikedAnime, removeLikedAnime } from '@/services/likes-service';
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { getLikedAnime, removeLikedAnime, listenToLikedAnime } from '@/services/likes-service';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
 import { Frown, Loader2 } from "lucide-react";
@@ -28,40 +28,38 @@ const CardSkeleton = () => (
     </Card>
 );
 
-
 export default function MyListPage() {
   const [likedAnime, setLikedAnime] = useState<Anime[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
 
-  const fetchLiked = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      const liked = await getLikedAnime();
-      setLikedAnime(liked);
-    } catch (error) {
-      console.error("Error fetching liked anime:", error);
-      toast({
-        title: "An Error Occurred",
-        description: "Failed to load your list. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  }, [toast]);
-
   useEffect(() => {
-    fetchLiked();
-  }, [fetchLiked]);
+    setIsLoading(true);
+    const unsubscribe = listenToLikedAnime(
+      (animes) => {
+        setLikedAnime(animes);
+        setIsLoading(false);
+      },
+      (error) => {
+        console.error("Error fetching liked anime:", error);
+        toast({
+          title: "An Error Occurred",
+          description: "Failed to load your list. Please try again.",
+          variant: "destructive",
+        });
+        setIsLoading(false);
+      }
+    );
+
+    // Cleanup subscription on component unmount
+    return () => unsubscribe();
+  }, [toast]);
 
   const handleRemove = async (animeToRemove: Anime) => {
     if (!animeToRemove.id) return;
-
-    const originalLikedAnime = [...likedAnime];
-    // Optimistically update the UI
-    setLikedAnime(prevLikedAnime => prevLikedAnime.filter(a => a.id !== animeToRemove.id));
-
+    
+    // UI update is now handled by the real-time listener,
+    // so we don't need optimistic updates here.
     try {
       await removeLikedAnime(animeToRemove.id);
       toast({ title: "Removed from My List", description: `${animeToRemove.title} has been removed.` });
@@ -72,10 +70,16 @@ export default function MyListPage() {
         description: `Failed to remove ${animeToRemove.title}. Please try again.`,
         variant: "destructive",
       });
-      // Revert the UI if the operation fails
-      setLikedAnime(originalLikedAnime);
     }
   };
+  
+  const memoizedAnimeList = useMemo(() => likedAnime.map((anime) => (
+    <AnimeCard
+      key={anime.id}
+      anime={anime}
+      onRemove={() => handleRemove(anime)}
+    />
+  )), [likedAnime]);
 
   return (
     <main className="min-h-screen w-full flex flex-col items-center justify-start p-4 sm:p-6 lg:p-8">
@@ -87,13 +91,7 @@ export default function MyListPage() {
           </div>
         ) : likedAnime.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {likedAnime.map((anime) => (
-              <AnimeCard
-                key={anime.id}
-                anime={anime}
-                onRemove={() => handleRemove(anime)}
-              />
-            ))}
+            {memoizedAnimeList}
           </div>
         ) : (
           <div className="text-center py-20">
