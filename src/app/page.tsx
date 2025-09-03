@@ -85,16 +85,9 @@ export default function Home() {
       <div className="w-full max-w-6xl mx-auto">
         {!showResults ? (
           <div className="flex flex-col items-center text-center space-y-12">
-            <div className="w-full relative h-64 md:h-80 rounded-2xl overflow-hidden shadow-2xl shadow-primary/20">
-               <Image
-                 src="https://picsum.photos/1200/400?image=983"
-                 alt="Anime Banner"
-                 fill
-                 data-ai-hint="anime landscape"
-                 className="object-cover"
-               />
-               <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center">
-               </div>
+            <div className="w-full relative h-64 md:h-80 rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 flex items-center justify-center">
+              <div className="absolute inset-0 bg-black/50" />
+              <h1 className="text-6xl md:text-8xl font-bold text-white z-10 animate-pulse">AniRecs</h1>
             </div>
             
             <div className="max-w-3xl">
