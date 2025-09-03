@@ -23,10 +23,11 @@ export default function MyListPage() {
       (anime) => {
         setLikedAnime(anime);
         setIsLoading(false);
+        setError(null);
       },
       (err) => {
         console.error("Error listening to liked anime:", err);
-        setError("Failed to load your list. Please try again later.");
+        setError("Failed to load your list. Please try again later. " + err.message);
         setIsLoading(false);
       }
     );
@@ -34,24 +35,26 @@ export default function MyListPage() {
     return () => unsubscribe();
   }, []);
 
-  const handleUnlike = async (animeId: string, title: string) => {
+  const handleUnlike = async (anime: Anime) => {
+    const originalList = likedAnime;
+    // Optimistic update
+    setLikedAnime((prev) => prev.filter((a) => a.animeId !== anime.animeId));
+
     try {
-      // Optimistic update
-      setLikedAnime((prev) => prev.filter((a) => a.animeId !== animeId));
-      await unlikeAnime(animeId);
+      await unlikeAnime(anime.animeId);
       toast({
         title: "Removed from My List",
-        description: `${title} has been removed from your list.`,
+        description: `${anime.title} has been removed from your list.`,
       });
     } catch (err) {
       console.error("Failed to unlike anime:", err);
       toast({
         title: "Error",
-        description: `Failed to remove ${title} from your list.`,
+        description: `Failed to remove ${anime.title} from your list.`,
         variant: "destructive",
       });
       // Revert optimistic update if there was an error
-      // Note: A more robust solution would re-fetch the list
+      setLikedAnime(originalList);
     }
   };
 
@@ -88,7 +91,7 @@ export default function MyListPage() {
                 key={anime.id}
                 anime={anime}
                 isLiked={isAnimeLiked(anime.animeId)}
-                onLikeToggle={handleUnlike}
+                onLikeToggle={() => handleUnlike(anime)}
               />
             ))}
           </div>

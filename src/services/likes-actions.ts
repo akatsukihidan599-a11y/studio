@@ -5,25 +5,24 @@ import { db } from "@/lib/firebase";
 import type { Anime } from "@/lib/types";
 import { collection, addDoc, query, where, getDocs, writeBatch, serverTimestamp } from "firebase/firestore";
 
-const LIKES_COLLECTION = 'myList';
+const FAVORITES_COLLECTION = 'favorites';
 
 export async function likeAnime(anime: Omit<Anime, 'id'>) {
   if (!anime.animeId) {
     throw new Error('animeId is required to like an anime.');
   }
 
-  // Check if the anime is already liked
-  const q = query(collection(db, LIKES_COLLECTION), where("animeId", "==", anime.animeId));
+  // Check if the anime is already liked to prevent duplicates
+  const q = query(collection(db, FAVORITES_COLLECTION), where("animeId", "==", anime.animeId));
   const querySnapshot = await getDocs(q);
   
   if (!querySnapshot.empty) {
-    // Already liked, do nothing or throw an error
     console.log(`Anime ${anime.title} is already liked.`);
     return { success: true, message: "Anime already liked." };
   }
 
   try {
-    const docRef = await addDoc(collection(db, LIKES_COLLECTION), {
+    const docRef = await addDoc(collection(db, FAVORITES_COLLECTION), {
       ...anime,
       timestamp: serverTimestamp(),
     });
@@ -40,7 +39,7 @@ export async function unlikeAnime(animeId: string) {
   }
 
   try {
-    const q = query(collection(db, LIKES_COLLECTION), where("animeId", "==", animeId));
+    const q = query(collection(db, FAVORITES_COLLECTION), where("animeId", "==", animeId));
     const querySnapshot = await getDocs(q);
 
     if (querySnapshot.empty) {

@@ -90,23 +90,21 @@ export default function Home() {
     setAgeRating("");
   };
 
-  const handleLikeToggle = async (animeId: string) => {
-    const isLiked = likedAnimeIds.has(animeId);
-    const anime = recommendations.find(a => a.animeId === animeId);
-    if (!anime) return;
+  const handleLikeToggle = async (anime: Anime) => {
+    const isLiked = likedAnimeIds.has(anime.animeId);
 
     // Optimistic UI update
     const newLikedIds = new Set(likedAnimeIds);
     if (isLiked) {
-      newLikedIds.delete(animeId);
+      newLikedIds.delete(anime.animeId);
     } else {
-      newLikedIds.add(animeId);
+      newLikedIds.add(anime.animeId);
     }
     setLikedAnimeIds(newLikedIds);
 
     try {
       if (isLiked) {
-        await unlikeAnime(animeId);
+        await unlikeAnime(anime.animeId);
         toast({
           title: "Removed from My List",
           description: `${anime.title} has been removed from your list.`,
@@ -126,13 +124,7 @@ export default function Home() {
         variant: "destructive",
       });
        // Revert optimistic update on error
-      const revertedLikedIds = new Set(likedAnimeIds);
-      if (isLiked) {
-        revertedLikedIds.add(animeId);
-      } else {
-        revertedLikedIds.delete(animeId);
-      }
-      setLikedAnimeIds(revertedLikedIds);
+      setLikedAnimeIds(likedAnimeIds);
     }
   };
 
@@ -179,7 +171,7 @@ export default function Home() {
                       </SelectTrigger>
                       <SelectContent>
                         {ageRatings.map(ar => <SelectItem key={ar} value={ar}>{ar}</SelectItem>)}
-                      </SelectContent>
+                      </Content>
                     </Select>
                   </div>
                 </div>
@@ -214,7 +206,7 @@ export default function Home() {
                     key={anime.animeId} 
                     anime={anime}
                     isLiked={isAnimeLiked(anime.animeId)}
-                    onLikeToggle={handleLikeToggle}
+                    onLikeToggle={() => handleLikeToggle(anime)}
                   />
                 ))}
               </div>

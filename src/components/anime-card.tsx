@@ -11,7 +11,7 @@ import { ArrowUpRight, Heart } from "lucide-react";
 interface AnimeCardProps {
   anime: Anime;
   isLiked: boolean;
-  onLikeToggle: (animeId: string, title: string) => void;
+  onLikeToggle: (anime: Anime) => void;
 }
 
 const AnimeCard = ({ anime, isLiked, onLikeToggle }: AnimeCardProps) => {
@@ -45,7 +45,8 @@ const AnimeCard = ({ anime, isLiked, onLikeToggle }: AnimeCardProps) => {
           variant="ghost"
           size="icon"
           className="rounded-full group"
-          onClick={() => onLikeToggle(anime.animeId, anime.title)}
+          onClick={() => onLikeToggle(anime)}
+          aria-label={isLiked ? 'Unlike' : 'Like'}
         >
           <Heart 
             className={`w-6 h-6 transition-all duration-300 ease-in-out group-hover:scale-110 ${isLiked ? 'text-red-500 fill-current' : 'text-muted-foreground'}`}

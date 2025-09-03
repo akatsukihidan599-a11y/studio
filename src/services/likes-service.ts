@@ -3,13 +3,13 @@ import { db } from "@/lib/firebase";
 import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
 import type { Anime } from "@/lib/types";
 
-const LIKES_COLLECTION = 'myList';
+const FAVORITES_COLLECTION = 'favorites';
 
 export function listenToLikedAnime(
   callback: (anime: Anime[]) => void,
   onError: (error: Error) => void
 ): () => void {
-  const q = query(collection(db, LIKES_COLLECTION), orderBy("timestamp", "desc"));
+  const q = query(collection(db, FAVORITES_COLLECTION), orderBy("timestamp", "desc"));
 
   const unsubscribe = onSnapshot(
     q,
@@ -32,10 +32,9 @@ export function listenToLikedAnime(
     },
     (error) => {
       console.error("Error listening to liked anime:", error);
-      // Check if the error message suggests a missing index or permission denied
       if (error.message.includes("indexes")) {
         console.error(
-          "Firestore index missing. Please create a composite index for the 'myList' collection on 'timestamp' descending."
+          "Firestore index missing. Please create a composite index for the 'favorites' collection on 'timestamp' descending."
         );
         onError(
           new Error(
@@ -48,7 +47,7 @@ export function listenToLikedAnime(
         );
          onError(
           new Error(
-            "Permission denied. Please check your Firestore security rules to allow reads from the 'myList' collection. You may need to enable the Firestore API in your Google Cloud project."
+            "Permission denied. Please check your Firestore security rules to allow reads from the 'favorites' collection. You may need to enable the Firestore API in your Google Cloud project."
           )
         );
       }
