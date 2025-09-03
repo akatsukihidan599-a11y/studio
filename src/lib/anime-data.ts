@@ -4,6 +4,7 @@ import type { Anime } from '@/lib/types';
 export const animeList: Anime[] = [
   // Action
   {
+    animeId: "naruto",
     title: "Naruto",
     genre: "Action",
     ageRating: "10-14",
@@ -12,6 +13,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/20/Naruto",
   },
   {
+    animeId: "mha",
     title: "My Hero Academia",
     genre: "Action",
     ageRating: "10-14",
@@ -20,6 +22,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/31964/Boku_no_Hero_Academia",
   },
   {
+    animeId: "dbz",
     title: "Dragon Ball Z",
     genre: "Action",
     ageRating: "10-14",
@@ -28,6 +31,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/813/Dragon_Ball_Z",
   },
   {
+    animeId: "aot",
     title: "Attack on Titan",
     genre: "Action",
     ageRating: "15-18",
@@ -36,6 +40,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/16498/Shingeki_no_Kyojin",
   },
   {
+    animeId: "ds",
     title: "Demon Slayer",
     genre: "Action",
     ageRating: "15-18",
@@ -44,6 +49,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/38000/Kimetsu_no_Yaiba",
   },
   {
+    animeId: "jjk",
     title: "Jujutsu Kaisen",
     genre: "Action",
     ageRating: "15-18",
@@ -52,6 +58,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/40748/Jujutsu_Kaisen",
   },
   {
+    animeId: "berserk",
     title: "Berserk",
     genre: "Action",
     ageRating: "18+",
@@ -60,6 +67,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/33/Kenpuu_Denki_Berserk",
   },
   {
+    animeId: "hellsing",
     title: "Hellsing Ultimate",
     genre: "Action",
     ageRating: "18+",
@@ -68,6 +76,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/777/Hellsing_Ultimate",
   },
   {
+    animeId: "black-lagoon",
     title: "Black Lagoon",
     genre: "Action",
     ageRating: "18+",
@@ -77,6 +86,7 @@ export const animeList: Anime[] = [
   },
   // Romance
   {
+    animeId: "kimi-ni-todoke",
     title: "Kimi ni Todoke",
     genre: "Romance",
     ageRating: "10-14",
@@ -85,6 +95,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/6045/Kimi_ni_Todoke",
   },
   {
+    animeId: "fruits-basket",
     title: "Fruits Basket",
     genre: "Romance",
     ageRating: "10-14",
@@ -93,6 +104,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/38680/Fruits_Basket_1st_Season",
   },
   {
+    animeId: "your-name",
     title: "Your Name",
     genre: "Romance",
     ageRating: "10-14",
@@ -101,6 +113,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/32281/Kimi_no_Na_wa",
   },
   {
+    animeId: "your-lie-in-april",
     title: "Your Lie in April",
     genre: "Romance",
     ageRating: "15-18",
@@ -109,6 +122,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/23273/Shigatsu_wa_Kimi_no_Uso",
   },
   {
+    animeId: "toradora",
     title: "Toradora!",
     genre: "Romance",
     ageRating: "15-18",
@@ -117,6 +131,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/4224/Toradora",
   },
   {
+    animeId: "clannad",
     title: "Clannad",
     genre: "Romance",
     ageRating: "15-18",
@@ -125,6 +140,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/2167/Clannad",
   },
   {
+    animeId: "nana",
     title: "Nana",
     genre: "Romance",
     ageRating: "18+",
@@ -133,6 +149,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/877/Nana",
   },
   {
+    animeId: "paradise-kiss",
     title: "Paradise Kiss",
     genre: "Romance",
     ageRating: "18+",
@@ -141,6 +158,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/322/Paradise_Kiss",
   },
   {
+    animeId: "honey-and-clover",
     title: "Honey and Clover",
     genre: "Romance",
     ageRating: "18+",
@@ -150,6 +168,7 @@ export const animeList: Anime[] = [
   },
   // Comedy
   {
+    animeId: "nichijou",
     title: "Nichijou",
     genre: "Comedy",
     ageRating: "10-14",
@@ -158,6 +177,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/10165/Nichijou",
   },
   {
+    animeId: "azumanga-daioh",
     title: "Azumanga Daioh",
     genre: "Comedy",
     ageRating: "10-14",
@@ -166,6 +186,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/66/Azumanga_Daioh",
   },
   {
+    animeId: "lucky-star",
     title: "Lucky Star",
     genre: "Comedy",
     ageRating: "10-14",
@@ -174,6 +195,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/1887/Lucky☆Star",
   },
   {
+    animeId: "gintama",
     title: "Gintama",
     genre: "Comedy",
     ageRating: "15-18",
@@ -182,6 +204,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/918/Gintama",
   },
   {
+    animeId: "daily-lives-hs-boys",
     title: "The Daily Lives of High School Boys",
     genre: "Comedy",
     ageRating: "15-18",
@@ -190,6 +213,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/11843/Danshi_Koukousei_no_Nichijou",
   },
   {
+    animeId: "konosuba",
     title: "Konosuba",
     genre: "Comedy",
     ageRating: "15-18",
@@ -198,6 +222,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/30831/Kono_Subarashii_Sekai_ni_Shukufuku_wo",
   },
   {
+    animeId: "grand-blue",
     title: "Grand Blue",
     genre: "Comedy",
     ageRating: "18+",
@@ -206,6 +231,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/37105/Grand_Blue",
   },
   {
+    animeId: "prison-school",
     title: "Prison School",
     genre: "Comedy",
     ageRating: "18+",
@@ -214,6 +240,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/30240/Prison_School",
   },
   {
+    animeId: "shimoneta",
     title: "Shimoneta",
     genre: "Comedy",
     ageRating: "18+",
@@ -223,6 +250,7 @@ export const animeList: Anime[] = [
   },
   // Slice of Life
   {
+    animeId: "k-on",
     title: "K-On!",
     genre: "Slice of Life",
     ageRating: "10-14",
@@ -231,6 +259,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/5680/K-On",
   },
   {
+    animeId: "non-non-biyori",
     title: "Non Non Biyori",
     genre: "Slice of Life",
     ageRating: "10-14",
@@ -239,6 +268,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/17549/Non_Non_Biyori",
   },
   {
+    animeId: "barakamon",
     title: "Barakamon",
     genre: "Slice of Life",
     ageRating: "10-14",
@@ -247,6 +277,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/22789/Barakamon",
   },
   {
+    animeId: "march-comes-in-like-a-lion",
     title: "March Comes in Like a Lion",
     genre: "Slice of Life",
     ageRating: "15-18",
@@ -255,6 +286,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/31646/3-gatsu_no_Lion",
   },
   {
+    animeId: "hyouka",
     title: "Hyouka",
     genre: "Slice of Life",
     ageRating: "15-18",
@@ -263,6 +295,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/12189/Hyouka",
   },
   {
+    animeId: "silver-spoon",
     title: "Silver Spoon",
     genre: "Slice of Life",
     ageRating: "15-18",
@@ -271,6 +304,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/16918/Gin_no_Saji",
   },
   {
+    animeId: "mushishi",
     title: "Mushishi",
     genre: "Slice of Life",
     ageRating: "18+",
@@ -279,6 +313,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/457/Mushishi",
   },
   {
+    animeId: "bartender",
     title: "Bartender",
     genre: "Slice of Life",
     ageRating: "18+",
@@ -287,6 +322,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/1589/Bartender",
   },
   {
+    animeId: "natsumes-book-of-friends",
     title: "Natsume's Book of Friends",
     genre: "Slice of Life",
     ageRating: "18+",
@@ -296,6 +332,7 @@ export const animeList: Anime[] = [
   },
   // Horror
   {
+    animeId: "ghost-stories-dub",
     title: "Ghost Stories (Dub)",
     genre: "Horror",
     ageRating: "10-14",
@@ -304,6 +341,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/1281/Gakkou_no_Kaidan",
   },
   {
+    animeId: "spirited-away",
     title: "Spirited Away",
     genre: "Horror",
     ageRating: "10-14",
@@ -312,6 +350,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/199/Sen_to_Chihiro_no_Kamikakushi",
   },
   {
+    animeId: "monster-house",
     title: "Monster House",
     genre: "Horror",
     ageRating: "10-14",
@@ -320,6 +359,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/34839/Monster_House",
   },
   {
+    animeId: "another",
     title: "Another",
     genre: "Horror",
     ageRating: "15-18",
@@ -328,6 +368,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/11111/Another",
   },
   {
+    animeId: "corpse-party",
     title: "Corpse Party: Tortured Souls",
     genre: "Horror",
     ageRating: "15-18",
@@ -336,6 +377,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/15037/Corpse_Party__Tortured_Souls_-_Bougyakusareta_Tamashii_no_Jukyou",
   },
   {
+    animeId: "future-diary",
     title: "Future Diary",
     genre: "Horror",
     ageRating: "15-18",
@@ -344,6 +386,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/10620/Mirai_Nikki",
   },
   {
+    animeId: "higurashi",
     title: "Higurashi: When They Cry",
     genre: "Horror",
     ageRating: "18+",
@@ -352,6 +395,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/934/Higurashi_no_Naku_Koro_ni",
   },
   {
+    animeId: "elfen-lied",
     title: "Elfen Lied",
     genre: "Horror",
     ageRating: "18+",
@@ -360,6 +404,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/226/Elfen_Lied",
   },
   {
+    animeId: "perfect-blue",
     title: "Perfect Blue",
     genre: "Horror",
     ageRating: "18+",
@@ -369,6 +414,7 @@ export const animeList: Anime[] = [
   },
   // Fantasy
   {
+    animeId: "fairy-tail",
     title: "Fairy Tail",
     genre: "Fantasy",
     ageRating: "10-14",
@@ -377,6 +423,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/6702/Fairy_Tail",
   },
   {
+    animeId: "seven-deadly-sins",
     title: "The Seven Deadly Sins",
     genre: "Fantasy",
     ageRating: "10-14",
@@ -385,6 +432,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/23755/Nanatsu_no_Taizai",
   },
   {
+    animeId: "magi",
     title: "Magi: The Labyrinth of Magic",
     genre: "Fantasy",
     ageRating: "10-14",
@@ -393,6 +441,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/14513/Magi__The_Labyrinth_of_Magic",
   },
   {
+    animeId: "fma-brotherhood",
     title: "Fullmetal Alchemist: Brotherhood",
     genre: "Fantasy",
     ageRating: "15-18",
@@ -401,6 +450,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/5114/Fullmetal_Alchemist__Brotherhood",
   },
   {
+    animeId: "rezero",
     title: "Re:Zero",
     genre: "Fantasy",
     ageRating: "15-18",
@@ -409,6 +459,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/31240/Re_Zero_kara_Hajimeru_Isekai_Seikatsu",
   },
   {
+    animeId: "overlord",
     title: "Overlord",
     genre: "Fantasy",
     ageRating: "15-18",
@@ -417,6 +468,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/29803/Overlord",
   },
   {
+    animeId: "made-in-abyss",
     title: "Made in Abyss",
     genre: "Fantasy",
     ageRating: "18+",
@@ -425,6 +477,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/34599/Made_in_Abyss",
   },
   {
+    animeId: "goblin-slayer",
     title: "Goblin Slayer",
     genre: "Fantasy",
     ageRating: "18+",
@@ -434,6 +487,7 @@ export const animeList: Anime[] = [
   },
   // Sci-Fi
   {
+    animeId: "steins-gate",
     title: "Steins;Gate",
     genre: "Sci-Fi",
     ageRating: "15-18",
@@ -442,6 +496,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/9253/Steins_Gate",
   },
   {
+    animeId: "cowboy-bebop",
     title: "Cowboy Bebop",
     genre: "Sci-Fi",
     ageRating: "15-18",
@@ -450,6 +505,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/1/Cowboy_Bebop",
   },
    {
+    animeId: "psycho-pass",
     title: "Psycho-Pass",
     genre: "Sci-Fi",
     ageRating: "18+",
@@ -458,6 +514,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/13601/Psycho-Pass",
   },
   {
+    animeId: "ghost-in-the-shell",
     title: "Ghost in the Shell",
     genre: "Sci-Fi",
     ageRating: "18+",
@@ -467,6 +524,7 @@ export const animeList: Anime[] = [
   },
    // Thriller
   {
+    animeId: "death-note",
     title: "Death Note",
     genre: "Thriller",
     ageRating: "15-18",
@@ -475,6 +533,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/1535/Death_Note",
   },
   {
+    animeId: "erased",
     title: "Erased",
     genre: "Thriller",
     ageRating: "15-18",
@@ -483,6 +542,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/31043/Boku_dake_ga_Inai_Machi",
   },
   {
+    animeId: "monster",
     title: "Monster",
     genre: "Thriller",
     ageRating: "18+",
@@ -491,6 +551,7 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/19/Monster",
   },
   {
+    animeId: "shinsekai-yori",
     title: "Shinsekai Yori",
     genre: "Thriller",
     ageRating: "18+",
@@ -499,5 +560,3 @@ export const animeList: Anime[] = [
     malURL: "https://myanimelist.net/anime/13125/Shinsekai_yori",
   }
 ];
-
-    

@@ -6,17 +6,32 @@ import { Badge } from "@/components/ui/badge";
 import StarRating from "@/components/star-rating";
 import type { Anime } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Heart } from "lucide-react";
 
 interface AnimeCardProps {
   anime: Anime;
+  isLiked: boolean;
+  onLikeToggle: (anime: Anime, isLiked: boolean) => void;
+  isProcessing: boolean;
 }
 
-const AnimeCard = ({ anime }: AnimeCardProps) => {
+const AnimeCard = ({ anime, isLiked, onLikeToggle, isProcessing }: AnimeCardProps) => {
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl dark:hover:shadow-2xl hover:-translate-y-2 bg-card hover:border-primary/30 shadow-md dark:shadow-none">
       <CardHeader>
-        <CardTitle className="text-xl font-bold">{anime.title}</CardTitle>
+        <div className="flex justify-between items-start gap-4">
+          <CardTitle className="text-xl font-bold">{anime.title}</CardTitle>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 shrink-0"
+            onClick={() => onLikeToggle(anime, isLiked)}
+            disabled={isProcessing}
+            aria-label={isLiked ? "Unlike" : "Like"}
+          >
+            <Heart className={`h-5 w-5 transition-all ${isLiked ? 'text-red-500 fill-current' : 'text-muted-foreground'}`} />
+          </Button>
+        </div>
         <div className="flex items-center justify-between gap-2 text-sm pt-2">
           <Badge variant="secondary" className="font-sans">{anime.genre}</Badge>
           <Badge variant="outline" className="font-sans">{anime.ageRating}</Badge>
