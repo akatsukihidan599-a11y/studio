@@ -11,9 +11,12 @@ const getUserId = () => 'default-user';
 export async function addLikedAnime(anime: Anime): Promise<string> {
   const userId = getUserId();
   
+  // Exclude client-side 'id' if it exists before saving to Firestore
+  const { id, ...animeData } = anime;
+
   const docRef = await addDoc(collection(firestore, 'myList'), {
     userId,
-    ...anime,
+    ...animeData,
     timestamp: Timestamp.now(),
   });
   return docRef.id;
@@ -34,7 +37,10 @@ export async function getLikedAnime(): Promise<Anime[]> {
   const querySnapshot = await getDocs(q);
   const likedAnime: Anime[] = [];
   querySnapshot.forEach((doc) => {
-    likedAnime.push({ id: doc.id, ...doc.data() } as Anime);
+    const data = doc.data();
+    // Exclude timestamp from the returned object
+    const { timestamp, ...animeData } = data;
+    likedAnime.push({ id: doc.id, ...animeData } as Anime);
   });
   
   return likedAnime;

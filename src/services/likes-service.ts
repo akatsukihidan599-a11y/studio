@@ -20,7 +20,10 @@ export function listenToLikedAnime(
   const unsubscribe = onSnapshot(q, (querySnapshot) => {
     const likedAnime: Anime[] = [];
     querySnapshot.forEach((doc) => {
-      likedAnime.push({ id: doc.id, ...doc.data() } as Anime);
+      const data = doc.data();
+      // Exclude timestamp from the returned object to prevent serialization errors
+      const { timestamp, ...animeData } = data;
+      likedAnime.push({ id: doc.id, ...animeData } as Anime);
     });
     callback(likedAnime);
   }, (error) => {
