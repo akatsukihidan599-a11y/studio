@@ -1,38 +1,25 @@
-import Image from "next/image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import StarRating from "@/components/star-rating";
 import type { Anime } from "@/lib/types";
 
 interface AnimeCardProps {
-  anime: Anime;
+  anime: Omit<Anime, 'imageURL'>;
 }
 
 const AnimeCard = ({ anime }: AnimeCardProps) => {
-  const aiHint = anime.title.split(' ').slice(0, 2).join(' ');
-
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 bg-background">
-      <CardHeader className="p-0">
-        <div className="relative aspect-[2/3] w-full">
-          <Image
-            src={anime.imageURL}
-            alt={`Poster for ${anime.title}`}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover"
-            data-ai-hint={aiHint}
-          />
-        </div>
+    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 bg-card">
+      <CardHeader className="p-4 pb-2">
+        <CardTitle className="text-xl font-headline">{anime.title}</CardTitle>
       </CardHeader>
-      <CardContent className="p-4 space-y-3 flex flex-col flex-grow">
-        <CardTitle className="text-lg font-headline line-clamp-1">{anime.title}</CardTitle>
+      <CardContent className="p-4 pt-2 space-y-3 flex flex-col flex-grow">
         <div className="flex items-center justify-between gap-2 text-sm">
           <Badge variant="secondary" className="font-sans">{anime.genre}</Badge>
           <Badge variant="outline" className="font-sans">Age: {anime.ageRating}</Badge>
         </div>
         <StarRating rating={anime.rating} />
-        <CardDescription className="text-sm line-clamp-3 flex-grow">
+        <CardDescription className="text-sm flex-grow pt-2 border-t border-border/50">
           {anime.description}
         </CardDescription>
       </CardContent>

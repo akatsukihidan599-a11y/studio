@@ -17,8 +17,7 @@ const ageRatings = ["10-14", "15-18", "18+"];
 
 const CardSkeleton = () => (
   <div className="w-full">
-    <Skeleton className="aspect-[2/3] w-full rounded-t-lg" />
-    <div className="p-4 space-y-3 bg-card rounded-b-lg">
+    <div className="p-4 space-y-3 bg-card rounded-lg h-full">
       <Skeleton className="h-6 w-3/4" />
       <div className="flex justify-between">
         <Skeleton className="h-5 w-1/3" />
@@ -33,7 +32,7 @@ const CardSkeleton = () => (
 export default function Home() {
   const [genre, setGenre] = useState("");
   const [ageRating, setAgeRating] = useState("");
-  const [recommendations, setRecommendations] = useState<Anime[]>([]);
+  const [recommendations, setRecommendations] = useState<Omit<Anime, 'imageURL'>[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
@@ -136,11 +135,11 @@ export default function Home() {
             </div>
 
             {isLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {[...Array(8)].map((_, i) => <CardSkeleton key={i} />)}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[...Array(3)].map((_, i) => <CardSkeleton key={i} />)}
               </div>
             ) : recommendations.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {recommendations.map((anime) => <AnimeCard key={anime.title} anime={anime} />)}
               </div>
             ) : (
