@@ -8,6 +8,7 @@ import AnimeCard from '@/components/anime-card';
 import { Frown, Loader2 } from "lucide-react";
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
+import { Card } from '@/components/ui/card';
 
 const CardSkeleton = () => (
   <Card className="w-full overflow-hidden">
