@@ -85,12 +85,9 @@ export default function Home() {
       <div className="w-full max-w-6xl mx-auto">
         {!showResults ? (
           <div className="flex flex-col items-center text-center space-y-12">
-            <div className="w-full relative h-64 md:h-80 rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 flex items-center justify-center">
-              <div className="absolute inset-0 bg-black/50" />
-              <h1 className="text-6xl md:text-8xl font-bold text-white z-10 animate-pulse">AniRecs</h1>
-            </div>
             
-            <div className="max-w-3xl">
+            <div className="max-w-3xl pt-16">
+                <h1 className="text-6xl md:text-8xl font-bold text-white z-10 mb-8">AniRecs</h1>
                 <h2 className="text-3xl font-bold mb-4 text-center">Welcome to AniRecs!</h2>
                 <p className="text-muted-foreground text-lg text-center">
                   Discover your next favorite anime! Our recommendation system helps you find anime series and movies tailored to your preferred genre and age group. Simply select your favorite genre and age range to get personalized anime recommendations with ratings and descriptions.
