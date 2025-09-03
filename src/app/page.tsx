@@ -1,12 +1,12 @@
 
 "use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
+import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getAnimeRecommendations } from '@/services/anime-service';
+import { getLikedAnime, addLikedAnime, removeLikedAnime } from '@/services/likes-service';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
 import { useToast } from "@/hooks/use-toast";
@@ -35,9 +35,18 @@ export default function Home() {
   const [genre, setGenre] = useState("");
   const [ageRating, setAgeRating] = useState("");
   const [recommendations, setRecommendations] = useState<Anime[]>([]);
+  const [likedAnime, setLikedAnime] = useState<Anime[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    const fetchLiked = async () => {
+      const liked = await getLikedAnime();
+      setLikedAnime(liked);
+    };
+    fetchLiked();
+  }, []);
 
   const handleGetRecommendations = async () => {
     if (!genre || !ageRating) {
@@ -72,6 +81,22 @@ export default function Home() {
     setRecommendations([]);
     setGenre("");
     setAgeRating("");
+  };
+
+  const isLiked = (animeTitle: string) => {
+    return likedAnime.some(anime => anime.title === animeTitle);
+  }
+
+  const handleLikeToggle = async (anime: Anime) => {
+    if (isLiked(anime.title)) {
+      await removeLikedAnime(anime.title);
+      setLikedAnime(likedAnime.filter(a => a.title !== anime.title));
+      toast({ title: "Removed from My List", description: `${anime.title} has been removed from your list.` });
+    } else {
+      const newId = await addLikedAnime(anime);
+      setLikedAnime([...likedAnime, { ...anime, id: newId }]);
+      toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
+    }
   };
 
   return (
@@ -143,7 +168,14 @@ export default function Home() {
               </div>
             ) : recommendations.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {recommendations.map((anime) => <AnimeCard key={anime.malURL || anime.title} anime={anime} />)}
+                {recommendations.map((anime) => (
+                  <AnimeCard 
+                    key={anime.malURL || anime.title} 
+                    anime={anime} 
+                    isLiked={isLiked(anime.title)}
+                    onLikeToggle={() => handleLikeToggle(anime)}
+                  />
+                ))}
               </div>
             ) : (
               <Card className="text-center py-20 shadow-lg">

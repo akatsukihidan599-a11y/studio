@@ -6,4 +6,5 @@ export interface Anime {
   description: string;
   imageURL: string;
   malURL?: string;
+  id?: string; // Add optional id for Firestore documents
 }
