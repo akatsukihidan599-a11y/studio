@@ -5,4 +5,5 @@ export interface Anime {
   rating: number;
   description: string;
   imageURL?: string;
+  malURL?: string;
 }

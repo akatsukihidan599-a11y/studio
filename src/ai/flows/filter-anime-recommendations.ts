@@ -11,30 +11,23 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
+const AnimeSchema = z.object({
+  title: z.string(),
+  genre: z.string(),
+  ageRating: z.string(),
+  rating: z.number(),
+  description: z.string(),
+  malURL: z.string().optional(),
+});
+
 const FilterAnimeRecommendationsInputSchema = z.object({
   genre: z.string().describe('The genre of anime to filter by.'),
   ageRating: z.string().describe('The age rating of anime to filter by (10-14, 15-18, or 18+).'),
-  animeList: z.array(
-    z.object({
-      title: z.string(),
-      genre: z.string(),
-      ageRating: z.string(),
-      rating: z.number(),
-      description: z.string(),
-    })
-  ).describe('A list of anime to filter.'),
+  animeList: z.array(AnimeSchema).describe('A list of anime to filter.'),
 });
 export type FilterAnimeRecommendationsInput = z.infer<typeof FilterAnimeRecommendationsInputSchema>;
 
-const FilterAnimeRecommendationsOutputSchema = z.array(
-  z.object({
-    title: z.string(),
-    genre: z.string(),
-    ageRating: z.string(),
-    rating: z.number(),
-    description: z.string(),
-  })
-).describe('A list of exactly 3 anime recommendations.');
+const FilterAnimeRecommendationsOutputSchema = z.array(AnimeSchema).describe('A list of exactly 3 anime recommendations.');
 export type FilterAnimeRecommendationsOutput = z.infer<typeof FilterAnimeRecommendationsOutputSchema>;
 
 export async function filterAnimeRecommendations(input: FilterAnimeRecommendationsInput): Promise<FilterAnimeRecommendationsOutput> {
@@ -59,7 +52,7 @@ Age Rating: {{{ageRating}}}
 
 Here is the list of anime to filter from:
 {{#each animeList}}
-- Title: {{this.title}}, Genre: {{this.genre}}, Age Rating: {{this.ageRating}}, Rating: {{this.rating}}, Description: {{this.description}}
+- Title: {{this.title}}, Genre: {{this.genre}}, Age Rating: {{this.ageRating}}, Rating: {{this.rating}}, Description: {{this.description}}, MAL URL: {{this.malURL}}
 {{/each}}`,
 });
 

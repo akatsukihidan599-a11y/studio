@@ -1,7 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import StarRating from "@/components/star-rating";
 import type { Anime } from "@/lib/types";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 
 interface AnimeCardProps {
   anime: Omit<Anime, 'imageURL'>;
@@ -23,6 +26,16 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
           {anime.description}
         </CardDescription>
       </CardContent>
+      <CardFooter className="p-4 pt-0">
+        {anime.malURL && (
+          <Button asChild size="sm" className="w-full">
+            <Link href={anime.malURL} target="_blank">
+              View on MyAnimeList
+              <ArrowUpRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        )}
+      </CardFooter>
     </Card>
   );
 };
