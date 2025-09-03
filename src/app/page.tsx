@@ -106,14 +106,12 @@ export default function Home() {
       if (isLiked) {
         await unlikeAnime(anime.animeId);
         toast({
-          title: "Removed from My List",
-          description: `${anime.title} has been removed from your list.`,
+          title: "Removed from Favorites",
         });
       } else {
         await likeAnime(anime);
         toast({
-          title: "Added to My List",
-          description: `${anime.title} has been added to your list.`,
+          title: "Added to Favorites",
         });
       }
     } catch (error) {
