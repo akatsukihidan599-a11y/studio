@@ -3,18 +3,18 @@
 /**
  * @fileOverview A service for interacting with anime data.
  *
- * - getAnimeRecommendations - A function that retrieves anime recommendations using an AI flow.
+ * - getAnimeRecommendations - A function that retrieves anime recommendations by filtering the local data.
  */
 
 import type { Anime } from '@/lib/types';
-import { filterAnimeRecommendations } from '@/ai/flows/filter-anime-recommendations';
+import { animeList } from '@/lib/anime-data';
 
 export async function getAnimeRecommendations(genre: string, ageRating: string): Promise<Anime[]> {
   
-  const recommendations = await filterAnimeRecommendations({
-    genre,
-    ageRating,
-  });
+  const recommendations = animeList
+    .filter(anime => anime.genre === genre && anime.ageRating === ageRating)
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, 3);
   
   return recommendations;
 }

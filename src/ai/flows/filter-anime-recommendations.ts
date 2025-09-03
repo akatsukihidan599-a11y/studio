@@ -2,11 +2,9 @@
 'use server';
 
 /**
- * @fileOverview Filters anime recommendations based on genre and age rating.
- *
- * - filterAnimeRecommendations - A function that filters anime recommendations.
- * - FilterAnimeRecommendationsInput - The input type for the filterAnimeRecommendations function.
- * - FilterAnimeRecommendationsOutput - The return type for the filterAnimeRecommendations function.
+ * @fileOverview This file is not currently in use.
+ * The anime recommendation logic has been moved to a client-side service
+ * to improve reliability and performance.
  */
 
 import {ai} from '@/ai/genkit';
