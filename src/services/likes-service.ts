@@ -41,13 +41,13 @@ export function listenToLikedAnime(
             "Database requires a new index. Please check the server logs for instructions on how to create it in the Firebase console."
           )
         );
-      } else if (error.message.toLowerCase().includes('permission_denied')) {
+      } else if (error.message.toLowerCase().includes('permission_denied') || error.message.toLowerCase().includes('failed to get document because the client is offline')) {
         console.error(
-          "Firestore permission denied. Please check your Firestore security rules."
+          "Firestore permission denied or API not enabled. Please check your Firestore security rules and ensure the API is enabled in your Google Cloud project."
         );
          onError(
           new Error(
-            "Permission denied. Please check your Firestore security rules to allow reads from the 'favorites' collection. You may need to enable the Firestore API in your Google Cloud project."
+            "Permission denied or Firestore not enabled. Please check your Firestore security rules and ensure the Firestore API is enabled in your Google Cloud project."
           )
         );
       }
