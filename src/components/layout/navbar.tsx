@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Clapperboard, Moon, Search, Sun } from "lucide-react";
+import { Clapperboard, Moon, Search, Sun, Home } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
@@ -40,6 +40,12 @@ export default function Navbar() {
             </div>
           </div>
           <nav className="flex items-center">
+            <Link href="/" passHref>
+                <Button variant="ghost" size="icon">
+                    <Home className="h-5 w-5" />
+                    <span className="sr-only">Home</span>
+                </Button>
+            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
