@@ -39,14 +39,16 @@ const prompt = ai.definePrompt({
   name: 'filterAnimeRecommendationsPrompt',
   input: {schema: FilterAnimeRecommendationsInputSchema},
   output: {schema: FilterAnimeRecommendationsOutputSchema},
-  prompt: `You are an AI anime recommendation expert. Your job is to return a list of exactly 3 anime recommendations based on a given genre, age rating, and a list of available anime.
+  prompt: `You are an AI anime recommendation expert. Your job is to return a list of up to 3 anime recommendations based on a given genre, age rating, and a list of available anime.
 
 The recommendations should be sorted by rating in descending order.
 
-1.  Prioritize anime that exactly match the user's selected genre AND age rating.
-2.  If you find 3 or more exact matches, return the top 3 highest-rated ones.
-3.  If you find fewer than 3 exact matches, first include all the exact matches you found. Then, to fill the remaining slots up to a total of 3, select the highest-rated anime from the same age rating, regardless of their genre.
-4.  The final output must always be a list of exactly 3 anime.
+1.  **Strictly filter** the animeList to include **only** anime that exactly match the user's selected genre.
+2.  From the genre-filtered list, find anime that also match the user's selected age rating.
+3.  If you find matches for both genre and age rating, return the top 3 highest-rated ones.
+4.  If you find no matches for the selected age rating within the genre-filtered list, return the top 3 highest-rated anime from the genre-filtered list, regardless of their age rating.
+5.  If there are no anime for the selected genre, return an empty list.
+6.  The final output must only contain anime of the selected genre.
 
 Genre: {{{genre}}}
 Age Rating: {{{ageRating}}}
