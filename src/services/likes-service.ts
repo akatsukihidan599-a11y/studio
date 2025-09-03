@@ -14,20 +14,16 @@ export async function addLikedAnime(anime: Anime) {
   const userId = getUserId();
   const animeWithUserId = { ...anime, userId };
   
+  // Firestore will auto-generate an ID, so we don't need to pass `id`
+  delete (animeWithUserId as Partial<Anime>).id;
+
   const docRef = await addDoc(collection(firestore, 'userLikes'), animeWithUserId);
   return docRef.id;
 }
 
-export async function removeLikedAnime(animeId: string) {
-  const userId = getUserId();
-  const q = query(collection(firestore, 'userLikes'), where("userId", "==", userId), where("title", "==", animeId));
-  const querySnapshot = await getDocs(q);
-  
-  querySnapshot.forEach((document) => {
-    deleteDoc(doc(firestore, 'userLikes', document.id));
-  });
+export async function removeLikedAnime(docId: string) {
+  await deleteDoc(doc(firestore, 'userLikes', docId));
 }
-
 
 export async function getLikedAnime() {
   const userId = getUserId();

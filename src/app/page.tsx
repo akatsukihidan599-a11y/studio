@@ -35,7 +35,7 @@ export default function Home() {
   const [genre, setGenre] = useState("");
   const [ageRating, setAgeRating] = useState("");
   const [recommendations, setRecommendations] = useState<Anime[]>([]);
-  const [likedAnime, setLikedAnime] = useState<Anime[]>([]);
+  const [likedAnime, setLikedAnime] = useState<Map<string, Anime>>(new Map());
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
@@ -43,7 +43,12 @@ export default function Home() {
   useEffect(() => {
     const fetchLiked = async () => {
       const liked = await getLikedAnime();
-      setLikedAnime(liked);
+      const likedMap = new Map<string, Anime>();
+      liked.forEach(anime => {
+        // Use title as the key for quick lookups
+        likedMap.set(anime.title, anime);
+      });
+      setLikedAnime(likedMap);
     };
     fetchLiked();
   }, []);
@@ -84,17 +89,24 @@ export default function Home() {
   };
 
   const isLiked = (animeTitle: string) => {
-    return likedAnime.some(anime => anime.title === animeTitle);
+    return likedAnime.has(animeTitle);
   }
 
   const handleLikeToggle = async (anime: Anime) => {
-    if (isLiked(anime.title)) {
-      await removeLikedAnime(anime.title);
-      setLikedAnime(likedAnime.filter(a => a.title !== anime.title));
+    const alreadyLiked = likedAnime.get(anime.title);
+    
+    if (alreadyLiked && alreadyLiked.id) {
+      await removeLikedAnime(alreadyLiked.id);
+      setLikedAnime(prev => {
+        const newMap = new Map(prev);
+        newMap.delete(anime.title);
+        return newMap;
+      });
       toast({ title: "Removed from My List", description: `${anime.title} has been removed from your list.` });
     } else {
       const newId = await addLikedAnime(anime);
-      setLikedAnime([...likedAnime, { ...anime, id: newId }]);
+      const newLikedAnime = { ...anime, id: newId };
+      setLikedAnime(prev => new Map(prev).set(anime.title, newLikedAnime));
       toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
     }
   };

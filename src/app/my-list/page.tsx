@@ -53,7 +53,7 @@ export default function MyListPage() {
   const handleRemove = async (anime: Anime) => {
     if (!anime.id) return;
     try {
-      await removeLikedAnime(anime.title);
+      await removeLikedAnime(anime.id);
       setLikedAnime(likedAnime.filter(a => a.id !== anime.id));
       toast({ title: "Removed from My List", description: `${anime.title} has been removed.` });
     } catch (error) {
