@@ -1,3 +1,4 @@
+
 import type { Anime } from '@/lib/types';
 
 export const animeList: Anime[] = [
@@ -9,7 +10,6 @@ export const animeList: Anime[] = [
     rating: 8.3,
     description: "A young ninja who seeks recognition from his peers and dreams of becoming the Hokage, the leader of his village.",
     malURL: "https://myanimelist.net/anime/20/Naruto",
-    imageURL: "https://cdn.myanimelist.net/images/anime/13/17405.jpg",
   },
   {
     title: "My Hero Academia",
@@ -18,7 +18,6 @@ export const animeList: Anime[] = [
     rating: 8.4,
     description: "In a world where people with superpowers are the norm, a boy without them is determined to enroll in a prestigious hero academy.",
     malURL: "https://myanimelist.net/anime/31964/Boku_no_Hero_Academia",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/78745.jpg",
   },
   {
     title: "Dragon Ball Z",
@@ -27,7 +26,6 @@ export const animeList: Anime[] = [
     rating: 8.1,
     description: "The adventures of Goku, who, along with his companions, defends the Earth against an assortment of villains.",
     malURL: "https://myanimelist.net/anime/813/Dragon_Ball_Z",
-    imageURL: "https://cdn.myanimelist.net/images/anime/6/20936.jpg",
   },
   {
     title: "Attack on Titan",
@@ -36,7 +34,6 @@ export const animeList: Anime[] = [
     rating: 9.0,
     description: "After his hometown is destroyed, a young boy vows to cleanse the earth of the giant humanoid Titans.",
     malURL: "https://myanimelist.net/anime/16498/Shingeki_no_Kyojin",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/47347.jpg",
   },
   {
     title: "Demon Slayer",
@@ -45,7 +42,6 @@ export const animeList: Anime[] = [
     rating: 8.6,
     description: "A young man becomes a demon slayer after his family is slaughtered and his younger sister is turned into a demon.",
     malURL: "https://myanimelist.net/anime/38000/Kimetsu_no_Yaiba",
-    imageURL: "https://cdn.myanimelist.net/images/anime/1286/99876.jpg",
   },
   {
     title: "Jujutsu Kaisen",
@@ -54,7 +50,6 @@ export const animeList: Anime[] = [
     rating: 8.7,
     description: "A boy swallows a cursed talisman and becomes cursed, entering a shaman's school to find its parts and exorcise himself.",
     malURL: "https://myanimelist.net/anime/40748/Jujutsu_Kaisen",
-    imageURL: "https://cdn.myanimelist.net/images/anime/1286/107937.jpg",
   },
   {
     title: "Berserk",
@@ -63,7 +58,6 @@ export const animeList: Anime[] = [
     rating: 8.5,
     description: "Guts, a former mercenary, seeks revenge against a former friend who became a demon and sacrificed his comrades.",
     malURL: "https://myanimelist.net/anime/33/Kenpuu_Denki_Berserk",
-    imageURL: "https://cdn.myanimelist.net/images/anime/7/75203.jpg",
   },
   {
     title: "Hellsing Ultimate",
@@ -72,7 +66,6 @@ export const animeList: Anime[] = [
     rating: 8.4,
     description: "The vampire Alucard, his master Sir Integra Fairbrook Wingates Hellsing, and his newly sired ward Seras Victoria, try to protect England from a war-hungry Nazi group.",
     malURL: "https://myanimelist.net/anime/777/Hellsing_Ultimate",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/13170.jpg",
   },
   {
     title: "Black Lagoon",
@@ -81,7 +74,6 @@ export const animeList: Anime[] = [
     rating: 8.0,
     description: "A Japanese salaryman is captured by a group of mercenary pirates, leaving his mundane life behind to join them.",
     malURL: "https://myanimelist.net/anime/889/Black_Lagoon",
-    imageURL: "https://cdn.myanimelist.net/images/anime/11/11231.jpg",
   },
   // Romance
   {
@@ -91,7 +83,6 @@ export const animeList: Anime[] = [
     rating: 8.0,
     description: "A shy high school student is given a chance to make friends when the most popular boy in school begins to talk to her.",
     malURL: "https://myanimelist.net/anime/6045/Kimi_ni_Todoke",
-    imageURL: "https://cdn.myanimelist.net/images/anime/8/16982.jpg",
   },
   {
     title: "Fruits Basket",
@@ -100,7 +91,6 @@ export const animeList: Anime[] = [
     rating: 8.6,
     description: "A high school girl gets involved with a family whose members are cursed to turn into animals of the Chinese zodiac.",
     malURL: "https://myanimelist.net/anime/38680/Fruits_Basket_1st_Season",
-    imageURL: "https://cdn.myanimelist.net/images/anime/1179/114352.jpg",
   },
   {
     title: "Your Name",
@@ -109,7 +99,6 @@ export const animeList: Anime[] = [
     rating: 9.0,
     description: "Two strangers find themselves linked in a bizarre way. When a connection forms, will distance be the only thing to keep them apart?",
     malURL: "https://myanimelist.net/anime/32281/Kimi_no_Na_wa",
-    imageURL: "https://cdn.myanimelist.net/images/anime/5/87048.jpg",
   },
   {
     title: "Your Lie in April",
@@ -118,7 +107,6 @@ export const animeList: Anime[] = [
     rating: 8.8,
     description: "A piano prodigy is drawn back to music by a free-spirited violinist.",
     malURL: "https://myanimelist.net/anime/23273/Shigatsu_wa_Kimi_no_Uso",
-    imageURL: "https://cdn.myanimelist.net/images/anime/3/67177.jpg",
   },
   {
     title: "Toradora!",
@@ -127,7 +115,6 @@ export const animeList: Anime[] = [
     rating: 8.2,
     description: "Two high school students who are crushes of each other's best friends agree to help each other out.",
     malURL: "https://myanimelist.net/anime/4224/Toradora",
-    imageURL: "https://cdn.myanimelist.net/images/anime/13/22128.jpg",
   },
   {
     title: "Clannad",
@@ -136,7 +123,6 @@ export const animeList: Anime[] = [
     rating: 8.0,
     description: "A high school delinquent who meets many other girls and, through his relationship with them, learns the importance of family.",
     malURL: "https://myanimelist.net/anime/2167/Clannad",
-    imageURL: "https://cdn.myanimelist.net/images/anime/1804/95033.jpg",
   },
   {
     title: "Nana",
@@ -145,7 +131,6 @@ export const animeList: Anime[] = [
     rating: 8.5,
     description: "Two young women with the same name, but very different personalities, meet and become roommates in Tokyo.",
     malURL: "https://myanimelist.net/anime/877/Nana",
-    imageURL: "https://cdn.myanimelist.net/images/anime/9/9 Nana.jpg",
   },
   {
     title: "Paradise Kiss",
@@ -154,7 +139,6 @@ export const animeList: Anime[] = [
     rating: 7.9,
     description: "A high school student gets involved with a group of fashion design students and becomes their model.",
     malURL: "https://myanimelist.net/anime/322/Paradise_Kiss",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/2 Paradise Kiss.jpg",
   },
   {
     title: "Honey and Clover",
@@ -163,7 +147,6 @@ export const animeList: Anime[] = [
     rating: 8.1,
     description: "The lives and relationships of a group of art school students in Tokyo.",
     malURL: "https://myanimelist.net/anime/16/Hachimitsu_to_Clover",
-    imageURL: "https://cdn.myanimelist.net/images/anime/13/11832.jpg",
   },
   // Comedy
   {
@@ -173,7 +156,6 @@ export const animeList: Anime[] = [
     rating: 8.5,
     description: "Follows the everyday lives of a group of high school students, but their lives are anything but ordinary.",
     malURL: "https://myanimelist.net/anime/10165/Nichijou",
-    imageURL: "https://cdn.myanimelist.net/images/anime/3/75617.jpg",
   },
   {
     title: "Azumanga Daioh",
@@ -182,7 +164,6 @@ export const animeList: Anime[] = [
     rating: 7.9,
     description: "A comedic look at the lives of a group of eccentric high school girls.",
     malURL: "https://myanimelist.net/anime/66/Azumanga_Daioh",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/75213.jpg",
   },
   {
     title: "Lucky Star",
@@ -191,7 +172,6 @@ export const animeList: Anime[] = [
     rating: 7.8,
     description: "The daily lives of four high school girls, with a particular focus on their conversations and otaku culture.",
     malURL: "https://myanimelist.net/anime/1887/Lucky☆Star",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/2Lucky Star.jpg",
   },
   {
     title: "Gintama",
@@ -200,7 +180,6 @@ export const animeList: Anime[] = [
     rating: 9.0,
     description: "In an alternate-reality Edo, a samurai for hire does odd jobs with his friends in a world where aliens have invaded.",
     malURL: "https://myanimelist.net/anime/918/Gintama",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/73274.jpg",
   },
   {
     title: "The Daily Lives of High School Boys",
@@ -209,7 +188,6 @@ export const animeList: Anime[] = [
     rating: 8.3,
     description: "A comedic look at the everyday lives of a group of high school boys.",
     malURL: "https://myanimelist.net/anime/11843/Danshi_Koukousei_no_Nichijou",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/34293.jpg",
   },
   {
     title: "Konosuba",
@@ -218,7 +196,6 @@ export const animeList: Anime[] = [
     rating: 8.1,
     description: "A shut-in teen is sent to a fantasy world and forms a dysfunctional party with a goddess, a wizard, and a crusader.",
     malURL: "https://myanimelist.net/anime/30831/Kono_Subarashii_Sekai_ni_Shukufuku_wo",
-    imageURL: "https://cdn.myanimelist.net/images/anime/8/77831.jpg",
   },
   {
     title: "Grand Blue",
@@ -227,7 +204,6 @@ export const animeList: Anime[] = [
     rating: 8.4,
     description: "A college student is roped into a diving club full of rowdy, eccentric members.",
     malURL: "https://myanimelist.net/anime/37105/Grand_Blue",
-    imageURL: "https://cdn.myanimelist.net/images/anime/1667/95392.jpg",
   },
   {
     title: "Prison School",
@@ -236,7 +212,6 @@ export const animeList: Anime[] = [
     rating: 7.7,
     description: "Five boys enroll in an all-girls school and are caught peeping, leading to their imprisonment in the school's prison.",
     malURL: "https://myanimelist.net/anime/30240/Prison_School",
-    imageURL: "https://cdn.myanimelist.net/images/anime/13/75212.jpg",
   },
   {
     title: "Shimoneta",
@@ -245,7 +220,6 @@ export const animeList: Anime[] = [
     rating: 7.3,
     description: "In a dystopian Japan where dirty jokes are illegal, a student is coerced into joining a terrorist organization that spreads obscene material.",
     malURL: "https://myanimelist.net/anime/29786/Shimoneta_to_Iu_Gainen_ga_Sonzai_Shinai_Taikutsu_na_Sekai",
-    imageURL: "https://cdn.myanimelist.net/images/anime/13/75200.jpg",
   },
   // Slice of Life
   {
@@ -255,7 +229,6 @@ export const animeList: Anime[] = [
     rating: 7.8,
     description: "A group of high school girls form a light music club and experience the joys and challenges of high school life.",
     malURL: "https://myanimelist.net/anime/5680/K-On",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/75299.jpg",
   },
   {
     title: "Non Non Biyori",
@@ -264,7 +237,6 @@ export const animeList: Anime[] = [
     rating: 8.1,
     description: "The daily lives of a group of students in a small, rural village.",
     malURL: "https://myanimelist.net/anime/17549/Non_Non_Biyori",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/51219.jpg",
   },
   {
     title: "Barakamon",
@@ -273,7 +245,6 @@ export const animeList: Anime[] = [
     rating: 8.4,
     description: "A young calligrapher moves to a remote island to find inspiration and learns to connect with the friendly villagers.",
     malURL: "https://myanimelist.net/anime/22789/Barakamon",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/65327.jpg",
   },
   {
     title: "March Comes in Like a Lion",
@@ -282,7 +253,6 @@ export const animeList: Anime[] = [
     rating: 8.4,
     description: "The story of a young, reclusive professional shogi player and his relationships with a neighboring family.",
     malURL: "https://myanimelist.net/anime/31646/3-gatsu_no_Lion",
-    imageURL: "https://cdn.myanimelist.net/images/anime/11/82218.jpg",
   },
   {
     title: "Hyouka",
@@ -291,7 +261,6 @@ export const animeList: Anime[] = [
     rating: 8.1,
     description: "A group of high school students in the Classics Club solve a series of mysteries.",
     malURL: "https://myanimelist.net/anime/12189/Hyouka",
-    imageURL: "https://cdn.myanimelist.net/images/anime/13/42323.jpg",
   },
   {
     title: "Silver Spoon",
@@ -300,7 +269,6 @@ export const animeList: Anime[] = [
     rating: 8.1,
     description: "A city boy enrolls in an agricultural high school in the countryside and learns about farming and life.",
     malURL: "https://myanimelist.net/anime/16918/Gin_no_Saji",
-    imageURL: "https://cdn.myanimelist.net/images/anime/5/52075.jpg",
   },
   {
     title: "Mushishi",
@@ -309,7 +277,6 @@ export const animeList: Anime[] = [
     rating: 8.7,
     description: "A 'Mushi Master' travels to help people suffering from problems caused by supernatural creatures called Mushi.",
     malURL: "https://myanimelist.net/anime/457/Mushishi",
-    imageURL: "https://cdn.myanimelist.net/images/anime/8/75894.jpg",
   },
   {
     title: "Bartender",
@@ -318,7 +285,6 @@ export const animeList: Anime[] = [
     rating: 8.2,
     description: "A genius bartender serves up the perfect cocktails to help his customers with their problems.",
     malURL: "https://myanimelist.net/anime/1589/Bartender",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/75150.jpg",
   },
   {
     title: "Natsume's Book of Friends",
@@ -327,7 +293,6 @@ export const animeList: Anime[] = [
     rating: 8.5,
     description: "A boy who can see spirits inherits a book that allows him to control them, and he spends his time freeing them.",
     malURL: "https://myanimelist.net/anime/4081/Natsume_Yuujinchou",
-    imageURL: "https://cdn.myanimelist.net/images/anime/11/75602.jpg",
   },
   // Horror
   {
@@ -337,7 +302,6 @@ export const animeList: Anime[] = [
     rating: 7.8,
     description: "A group of children battle ghosts in their haunted school, with a famously comedic and improvised English dub.",
     malURL: "https://myanimelist.net/anime/1281/Gakkou_no_Kaidan",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/75214.jpg",
   },
   {
     title: "Spirited Away",
@@ -346,7 +310,6 @@ export const animeList: Anime[] = [
     rating: 8.9,
     description: "A young girl wanders into a world of gods, witches, and spirits, and must work to free herself and her parents.",
     malURL: "https://myanimelist.net/anime/199/Sen_to_Chihiro_no_Kamikakushi",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/75298.jpg",
   },
   {
     title: "Monster House",
@@ -355,7 +318,6 @@ export const animeList: Anime[] = [
     rating: 6.6,
     description: "Three teens discover that their neighbor's house is a living, breathing, scary monster.",
     malURL: "https://myanimelist.net/anime/34839/Monster_House",
-    imageURL: "https://cdn.myanimelist.net/images/anime/11/84102.jpg",
   },
   {
     title: "Another",
@@ -364,7 +326,6 @@ export const animeList: Anime[] = [
     rating: 7.5,
     description: "A transfer student gets caught up in a mystery at a school where a curse causes students to die one by one.",
     malURL: "https://myanimelist.net/anime/11111/Another",
-    imageURL: "https://cdn.myanimelist.net/images/anime/11/33589.jpg",
   },
   {
     title: "Corpse Party: Tortured Souls",
@@ -373,7 +334,6 @@ export const animeList: Anime[] = [
     rating: 6.5,
     description: "A group of students are transported to a haunted elementary school after performing a seemingly innocent ritual.",
     malURL: "https://myanimelist.net/anime/15037/Corpse_Party__Tortured_Souls_-_Bougyakusareta_Tamashii_no_Jukyou",
-    imageURL: "https://cdn.myanimelist.net/images/anime/9/51457.jpg",
   },
   {
     title: "Future Diary",
@@ -382,7 +342,6 @@ export const animeList: Anime[] = [
     rating: 7.5,
     description: "A lonely high school student is drawn into a deadly game where contestants must kill each other to become a god.",
     malURL: "https://myanimelist.net/anime/10620/Mirai_Nikki",
-    imageURL: "https://cdn.myanimelist.net/images/anime/13/33465.jpg",
   },
   {
     title: "Higurashi: When They Cry",
@@ -391,7 +350,6 @@ export const animeList: Anime[] = [
     rating: 7.9,
     description: "A group of friends in a small village are caught in a cycle of mysterious and gruesome deaths.",
     malURL: "https://myanimelist.net/anime/934/Higurashi_no_Naku_Koro_ni",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/19634.jpg",
   },
   {
     title: "Elfen Lied",
@@ -400,7 +358,6 @@ export const animeList: Anime[] = [
     rating: 7.6,
     description: "A mutant girl with psychic powers escapes from a research facility and is found by two cousins, leading to a violent series of events.",
     malURL: "https://myanimelist.net/anime/226/Elfen_Lied",
-    imageURL: "https://cdn.myanimelist.net/images/anime/11/3Elfen Lied.jpg",
   },
   {
     title: "Perfect Blue",
@@ -409,7 +366,6 @@ export const animeList: Anime[] = [
     rating: 8.5,
     description: "A retired pop singer turned actress has her sense of reality shattered when she is stalked by an obsessed fan and a ghostly figure from her past.",
     malURL: "https://myanimelist.net/anime/437/Perfect_Blue",
-    imageURL: "https://cdn.myanimelist.net/images/anime/13/2Perfect Blue.jpg",
   },
   // Fantasy
   {
@@ -419,7 +375,6 @@ export const animeList: Anime[] = [
     rating: 7.6,
     description: "A young wizard joins the infamous Fairy Tail guild and embarks on a series of adventures with her new friends.",
     malURL: "https://myanimelist.net/anime/6702/Fairy_Tail",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/75298.jpg",
   },
   {
     title: "The Seven Deadly Sins",
@@ -428,7 +383,6 @@ export const animeList: Anime[] = [
     rating: 7.8,
     description: "A princess enlists the help of a group of disbanded knights to reclaim her kingdom from corrupt Holy Knights.",
     malURL: "https://myanimelist.net/anime/23755/Nanatsu_no_Taizai",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/65649.jpg",
   },
   {
     title: "Magi: The Labyrinth of Magic",
@@ -437,7 +391,6 @@ export const animeList: Anime[] = [
     rating: 8.1,
     description: "A young boy named Aladdin travels the world with his friend Alibaba, exploring dungeons and fighting evil.",
     malURL: "https://myanimelist.net/anime/14513/Magi__The_Labyrinth_of_Magic",
-    imageURL: "https://cdn.myanimelist.net/images/anime/11/42933.jpg",
   },
   {
     title: "Fullmetal Alchemist: Brotherhood",
@@ -446,7 +399,6 @@ export const animeList: Anime[] = [
     rating: 9.1,
     description: "Two brothers search for the Philosopher's Stone after a failed alchemy experiment, becoming entangled in a government conspiracy.",
     malURL: "https://myanimelist.net/anime/5114/Fullmetal_Alchemist__Brotherhood",
-    imageURL: "https://cdn.myanimelist.net/images/anime/1208/94745.jpg",
   },
   {
     title: "Re:Zero",
@@ -455,7 +407,6 @@ export const animeList: Anime[] = [
     rating: 8.3,
     description: "A hikikomori is transported to another world where he discovers he has the ability to turn back time after dying.",
     malURL: "https://myanimelist.net/anime/31240/Re_Zero_kara_Hajimeru_Isekai_Seikatsu",
-    imageURL: "https://cdn.myanimelist.net/images/anime/11/79410.jpg",
   },
   {
     title: "Overlord",
@@ -464,7 +415,6 @@ export const animeList: Anime[] = [
     rating: 7.9,
     description: "A gamer is trapped in a virtual reality game as his powerful undead avatar and sets out to conquer the new world he finds himself in.",
     malURL: "https://myanimelist.net/anime/29803/Overlord",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/75297.jpg",
   },
   {
     title: "Made in Abyss",
@@ -473,7 +423,6 @@ export const animeList: Anime[] = [
     rating: 8.4,
     description: "An orphan girl and her robot friend descend into a vast, mysterious pit to find her long-lost mother.",
     malURL: "https://myanimelist.net/anime/34599/Made_in_Abyss",
-    imageURL: "https://cdn.myanimelist.net/images/anime/6/86733.jpg",
   },
   {
     title: "Goblin Slayer",
@@ -482,7 +431,6 @@ export const animeList: Anime[] = [
     rating: 7.5,
     description: "An armored adventurer with a vendetta against goblins takes on any and all quests related to them.",
     malURL: "https://myanimelist.net/anime/37349/Goblin_Slayer",
-    imageURL: "https://cdn.myanimelist.net/images/anime/1 Goblin Slayer.jpg",
   },
   // Sci-Fi
   {
@@ -492,7 +440,6 @@ export const animeList: Anime[] = [
     rating: 9.1,
     description: "A group of friends create a device that can send text messages to the past, leading to unforeseen consequences.",
     malURL: "https://myanimelist.net/anime/9253/Steins_Gate",
-    imageURL: "https://cdn.myanimelist.net/images/anime/5/73199.jpg",
   },
   {
     title: "Cowboy Bebop",
@@ -501,7 +448,6 @@ export const animeList: Anime[] = [
     rating: 8.9,
     description: "A ragtag crew of bounty hunters on a spaceship chase down the solar system's most dangerous criminals.",
     malURL: "https://myanimelist.net/anime/1/Cowboy_Bebop",
-    imageURL: "https://cdn.myanimelist.net/images/anime/4/19644.jpg",
   },
    {
     title: "Psycho-Pass",
@@ -510,7 +456,6 @@ export const animeList: Anime[] = [
     rating: 8.4,
     description: "In a futuristic Japan, a system can instantaneously measure a person's criminal potential, and detectives hunt down anyone who exceeds the norm.",
     malURL: "https://myanimelist.net/anime/13601/Psycho-Pass",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/4 Psycho-Pass.jpg",
   },
   {
     title: "Ghost in the Shell",
@@ -519,7 +464,6 @@ export const animeList: Anime[] = [
     rating: 8.3,
     description: "A cyborg policewoman and her partner hunt a mysterious and powerful hacker known as the Puppet Master.",
     malURL: "https://myanimelist.net/anime/43/Ghost_in_the_Shell",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/75212.jpg",
   },
    // Thriller
   {
@@ -529,7 +473,6 @@ export const animeList: Anime[] = [
     rating: 8.6,
     description: "A high school student discovers a supernatural notebook that allows him to kill anyone by writing their name in it.",
     malURL: "https://myanimelist.net/anime/1535/Death_Note",
-    imageURL: "https://cdn.myanimelist.net/images/anime/9/9453.jpg",
   },
   {
     title: "Erased",
@@ -538,7 +481,6 @@ export const animeList: Anime[] = [
     rating: 8.5,
     description: "A young man is sent back 18 years to prevent a tragedy involving his mother and classmates.",
     malURL: "https://myanimelist.net/anime/31043/Boku_dake_ga_Inai_Machi",
-    imageURL: "https://cdn.myanimelist.net/images/anime/8/77757.jpg",
   },
   {
     title: "Monster",
@@ -547,7 +489,6 @@ export const animeList: Anime[] = [
     rating: 8.8,
     description: "A brilliant surgeon's life is turned upside down after he saves a young boy who grows up to be a charismatic sociopath.",
     malURL: "https://myanimelist.net/anime/19/Monster",
-    imageURL: "https://cdn.myanimelist.net/images/anime/10/1Monster.jpg",
   },
   {
     title: "Shinsekai Yori",
@@ -556,7 +497,6 @@ export const animeList: Anime[] = [
     rating: 8.4,
     description: "In a distant future, a group of children with psychic powers uncover the dark truths of their society.",
     malURL: "https://myanimelist.net/anime/13125/Shinsekai_yori",
-    imageURL: "https://cdn.myanimelist.net/images/anime/12/4Shinsekai Yori.jpg",
   }
 ];
 
