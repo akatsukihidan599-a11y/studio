@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -79,25 +78,12 @@ export default function Home() {
       <div className="w-full max-w-6xl mx-auto pt-16">
         {!showResults ? (
           <div className="flex flex-col items-center text-center space-y-12">
-            <div className="grid md:grid-cols-2 gap-8 items-center max-w-6xl">
-              <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                  <h1 className="text-6xl md:text-8xl font-bold text-foreground z-10 mb-8">AniRecs</h1>
-                  <h2 className="text-3xl font-bold mb-4">Welcome to AniRecs!</h2>
-                  <p className="text-muted-foreground text-lg">
-                    Discover your next favorite anime! Our recommendation system helps you find anime series and movies tailored to your preferred genre and age group. Simply select your favorite genre and age range to get personalized anime recommendations with ratings and descriptions.
-                  </p>
-              </div>
-              <div className="w-full h-auto">
-                <Image
-                  src="https://picsum.photos/600/400"
-                  alt="Anime montage"
-                  width={600}
-                  height={400}
-                  data-ai-hint="anime collage"
-                  className="rounded-lg shadow-2xl"
-                  priority
-                />
-              </div>
+            <div className="flex flex-col items-center md:items-start text-center md:text-left max-w-4xl">
+                <h1 className="text-6xl md:text-8xl font-bold text-foreground z-10 mb-8">AniRecs</h1>
+                <h2 className="text-3xl font-bold mb-4">Welcome to AniRecs!</h2>
+                <p className="text-muted-foreground text-lg">
+                  Discover your next favorite anime! Our recommendation system helps you find anime series and movies tailored to your preferred genre and age group. Simply select your favorite genre and age range to get personalized anime recommendations with ratings and descriptions.
+                </p>
             </div>
 
             <Card className="w-full max-w-3xl shadow-lg">
