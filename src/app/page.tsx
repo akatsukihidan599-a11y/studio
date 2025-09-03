@@ -113,24 +113,26 @@ export default function Home() {
   }
 
   const handleLikeToggle = (anime: Anime) => {
-    if (isLiking.has(anime.title)) return; // Prevent multiple clicks
-
-    if (likeDebounceTimeout.current) {
-        clearTimeout(likeDebounceTimeout.current);
-    }
-
-    setIsLiking(prev => new Set(prev).add(anime.title));
+    if (isLiking.has(anime.title)) return;
 
     const originalLikedAnime = new Map(likedAnime);
     const alreadyLiked = originalLikedAnime.get(anime.title);
 
+    // Optimistic UI update
     const newLikedMap = new Map(originalLikedAnime);
     if (alreadyLiked) {
       newLikedMap.delete(anime.title);
     } else {
+      // Use a temporary ID for the optimistic state
       newLikedMap.set(anime.title, { ...anime, id: 'temp-id' });
     }
     setLikedAnime(newLikedMap);
+    setIsLiking(prev => new Set(prev).add(anime.title));
+
+    // Debounce the database call
+    if (likeDebounceTimeout.current) {
+        clearTimeout(likeDebounceTimeout.current);
+    }
 
     likeDebounceTimeout.current = setTimeout(async () => {
       try {
@@ -140,6 +142,7 @@ export default function Home() {
         } else {
           const newId = await addLikedAnime(anime);
           // After successful add, update the map with the real ID
+          // This ensures subsequent 'unlike' actions have the correct doc ID
           setLikedAnime(prev => {
               const finalMap = new Map(prev);
               const newLikedAnime = { ...anime, id: newId };
@@ -150,12 +153,13 @@ export default function Home() {
         }
       } catch (error) {
         console.error("Error toggling like:", error);
+        // Revert UI on error
+        setLikedAnime(originalLikedAnime);
         toast({
             title: "An Error Occurred",
             description: "Failed to update your list. Please try again.",
             variant: "destructive",
         });
-        setLikedAnime(originalLikedAnime);
       } finally {
         setIsLiking(prev => {
             const newSet = new Set(prev);
@@ -163,7 +167,7 @@ export default function Home() {
             return newSet;
         });
       }
-    }, 500); // 500ms debounce delay
+    }, 300); // 300ms debounce delay
   };
 
   return (

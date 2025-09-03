@@ -1,12 +1,12 @@
 
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { listenToLikedAnime } from '@/services/likes-service';
 import { removeLikedAnime } from '@/services/likes-actions';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
-import { Frown, Loader2 } from "lucide-react";
+import { Frown } from "lucide-react";
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { Card } from '@/components/ui/card';
@@ -59,13 +59,18 @@ export default function MyListPage() {
   const handleRemove = async (animeToRemove: Anime) => {
     if (!animeToRemove.id) return;
     
-    // UI update is now handled by the real-time listener,
-    // so we don't need optimistic updates here.
+    const originalList = [...likedAnime];
+    
+    // Optimistically update the UI
+    setLikedAnime(prevList => prevList.filter(anime => anime.id !== animeToRemove.id));
+
     try {
       await removeLikedAnime(animeToRemove.id);
       toast({ title: "Removed from My List", description: `${animeToRemove.title} has been removed.` });
     } catch (error) {
       console.error("Error removing anime:", error);
+      // Revert the UI if the operation fails
+      setLikedAnime(originalList);
       toast({
         title: "An Error Occurred",
         description: `Failed to remove ${animeToRemove.title}. Please try again.`,
