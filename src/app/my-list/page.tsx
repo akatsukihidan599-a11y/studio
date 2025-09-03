@@ -33,28 +33,36 @@ export default function MyListPage() {
   const [likedAnime, setLikedAnime] = useState<Anime[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [likedAnimeIds, setLikedAnimeIds] = useState<Set<string>>(new Set());
+  const [error, setError] = useState<string | null>(null);
   
   const { toast } = useToast();
 
   useEffect(() => {
     setIsLoading(true);
+    console.log("Setting up listener for liked anime...");
     const unsubscribe = listenToLikedAnime(
       (anime) => {
+        console.log("Received updated liked anime list:", anime);
         setLikedAnime(anime);
         setLikedAnimeIds(new Set(anime.map(a => a.animeId)));
         setIsLoading(false);
+        setError(null);
       },
       (err) => {
         console.error("Error listening to liked anime:", err);
+        setError(err.message);
         toast({
           title: "An Error Occurred",
-          description: "Failed to load your list. Please try again later.",
+          description: err.message || "Failed to load your list. Please try again later.",
           variant: "destructive",
         });
         setIsLoading(false);
       }
     );
-    return () => unsubscribe();
+    return () => {
+      console.log("Cleaning up liked anime listener.");
+      unsubscribe();
+    }
   }, [toast]);
   
   const handleLikeToggle = async (anime: Anime) => {
@@ -113,6 +121,17 @@ export default function MyListPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(3)].map((_, i) => <CardSkeleton key={i} />)}
           </div>
+        ) : error ? (
+           <Card className="text-center py-20 shadow-lg flex flex-col items-center justify-center bg-destructive/10 border-destructive">
+            <Frown className="mx-auto h-16 w-16 text-destructive" />
+            <h3 className="mt-4 text-2xl font-semibold text-destructive-foreground">An Error Occurred</h3>
+            <p className="mt-2 text-muted-foreground">{error}</p>
+            <Button asChild className="mt-6" variant="destructive">
+              <Link href="/">
+                Go Home
+              </Link>
+            </Button>
+          </Card>
         ) : likedAnime.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {likedAnime.map((anime) => (

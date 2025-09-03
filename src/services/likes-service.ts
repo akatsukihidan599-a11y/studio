@@ -9,6 +9,7 @@ export function listenToLikedAnime(
   callback: (anime: Anime[]) => void,
   onError: (error: Error) => void
 ): () => void {
+  console.log(`Attaching listener to '${FAVORITES_COLLECTION}' collection.`);
   const q = query(collection(db, FAVORITES_COLLECTION), orderBy("timestamp", "desc"));
 
   const unsubscribe = onSnapshot(
@@ -28,31 +29,25 @@ export function listenToLikedAnime(
           malURL: data.malURL,
         });
       });
+      console.log(`Listener received ${likedAnime.length} documents from '${FAVORITES_COLLECTION}'.`);
       callback(likedAnime);
     },
     (error) => {
-      console.error("Error listening to liked anime:", error);
+      console.error(`Error listening to collection '${FAVORITES_COLLECTION}':`, error);
       if (error.message.includes("indexes")) {
-        console.error(
-          "Firestore index missing. Please create a composite index for the 'favorites' collection on 'timestamp' descending."
+        const helpfulError = new Error(
+          "Database requires a new index. Please check the server logs for instructions on how to create it in the Firebase console."
         );
-        onError(
-          new Error(
-            "Database requires a new index. Please check the server logs for instructions on how to create it in the Firebase console."
-          )
-        );
-      } else if (error.message.toLowerCase().includes('permission_denied') || error.message.toLowerCase().includes('failed to get document because the client is offline')) {
-        console.error(
-          "Firestore permission denied or API not enabled. Please check your Firestore security rules and ensure the API is enabled in your Google Cloud project."
-        );
-         onError(
-          new Error(
-            "Permission denied or Firestore not enabled. Please check your Firestore security rules and ensure the Firestore API is enabled in your Google Cloud project."
-          )
-        );
-      }
-      else {
-        onError(error);
+        console.error(helpfulError.message);
+        onError(helpfulError);
+      } else if (error.code === 'permission-denied') {
+        const helpfulError = new Error(
+            "Permission denied. Please check your Firestore security rules and ensure the API is enabled."
+          );
+        console.error(helpfulError.message);
+        onError(helpfulError);
+      } else {
+        onError(new Error("An unexpected error occurred while fetching your favorites."));
       }
     }
   );

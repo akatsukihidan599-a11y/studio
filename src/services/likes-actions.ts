@@ -8,11 +8,12 @@ import { collection, addDoc, query, where, getDocs, writeBatch, serverTimestamp 
 const FAVORITES_COLLECTION = 'favorites';
 
 export async function likeAnime(anime: Omit<Anime, 'id'>) {
+  console.log(`Attempting to like anime: ${anime.title} (ID: ${anime.animeId})`);
   if (!anime.animeId) {
+    console.error('likeAnime error: animeId is required.');
     throw new Error('animeId is required to like an anime.');
   }
 
-  // Check if the anime is already liked to prevent duplicates
   const q = query(collection(db, FAVORITES_COLLECTION), where("animeId", "==", anime.animeId));
   const querySnapshot = await getDocs(q);
   
@@ -26,6 +27,7 @@ export async function likeAnime(anime: Omit<Anime, 'id'>) {
       ...anime,
       timestamp: serverTimestamp(),
     });
+    console.log(`Successfully liked anime. Document written with ID: ${docRef.id}`);
     return { success: true, id: docRef.id };
   } catch (error) {
     console.error("Error liking anime: ", error);
@@ -34,7 +36,9 @@ export async function likeAnime(anime: Omit<Anime, 'id'>) {
 }
 
 export async function unlikeAnime(animeId: string) {
+  console.log(`Attempting to unlike anime ID: ${animeId}`);
   if (!animeId) {
+    console.error('unlikeAnime error: animeId is required.');
     throw new Error('animeId is required to unlike an anime.');
   }
 
@@ -49,10 +53,12 @@ export async function unlikeAnime(animeId: string) {
 
     const batch = writeBatch(db);
     querySnapshot.forEach(doc => {
+      console.log(`Preparing to delete document: ${doc.id}`);
       batch.delete(doc.ref);
     });
 
     await batch.commit();
+    console.log(`Successfully unliked anime ID: ${animeId}`);
     
     return { success: true };
   } catch (error) {
