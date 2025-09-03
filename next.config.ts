@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'example.com',
+        hostname: 'cdn.myanimelist.net',
         port: '',
         pathname: '/**',
       },
