@@ -17,7 +17,7 @@ const genres = ["Action", "Romance", "Comedy", "Slice of Life", "Horror", "Fanta
 const ageRatings = ["10-14", "15-18", "18+"];
 
 const CardSkeleton = () => (
-  <Card className="w-full overflow-hidden bg-background/50 dark:bg-card/50 dark:backdrop-blur-lg border dark:border-border/10">
+  <Card className="w-full overflow-hidden">
     <div className="p-6 space-y-4">
       <Skeleton className="h-6 w-3/4" />
       <div className="flex justify-between">
@@ -28,12 +28,6 @@ const CardSkeleton = () => (
       <Skeleton className="h-20 w-full" />
       <Skeleton className="h-10 w-full" />
     </div>
-  </Card>
-);
-
-const GlassmorphicCard = ({ children, className }: { children: React.ReactNode, className?: string }) => (
-  <Card className={`bg-background/50 dark:bg-card/50 dark:backdrop-blur-lg border dark:border-border/20 shadow-lg dark:shadow-2xl dark:shadow-black/20 ${className}`}>
-    {children}
   </Card>
 );
 
@@ -94,7 +88,7 @@ export default function Home() {
                 </p>
             </div>
 
-            <GlassmorphicCard className="w-full max-w-3xl">
+            <Card className="w-full max-w-3xl shadow-lg">
               <CardHeader>
                 <CardTitle className="text-2xl font-semibold">Find Your Perfect Anime</CardTitle>
                 <CardDescription>
@@ -133,7 +127,7 @@ export default function Home() {
                   Get Recommendations
                 </Button>
               </CardContent>
-            </GlassmorphicCard>
+            </Card>
           </div>
         ) : (
           <div>
@@ -153,12 +147,12 @@ export default function Home() {
                 {recommendations.map((anime) => <AnimeCard key={anime.malURL || anime.title} anime={anime} />)}
               </div>
             ) : (
-              <GlassmorphicCard className="text-center py-20">
+              <Card className="text-center py-20 shadow-lg">
                 <Frown className="mx-auto h-16 w-16 text-muted-foreground" />
                 <h3 className="mt-4 text-2xl font-semibold">No Recommendations Found</h3>
                 <p className="mt-2 text-muted-foreground">Sorry, we couldn't find any anime matching your criteria.</p>
                 <Button onClick={handleBackToSearch} className="mt-6">Try Again</Button>
-              </GlassmorphicCard>
+              </Card>
             )}
           </div>
         )}
