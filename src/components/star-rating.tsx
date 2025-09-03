@@ -20,7 +20,7 @@ const StarRating = ({ rating, className }: StarRatingProps) => {
         ))}
         {hasHalfStar && <StarHalf key="half" className="w-5 h-5 text-yellow-400" fill="currentColor" />}
         {[...Array(emptyStars)].map((_, i) => (
-           <Star key={`empty-${i}`} className="w-5 h-5 text-white/20" />
+           <Star key={`empty-${i}`} className="w-5 h-5 text-muted-foreground/30" fill="currentColor" />
         ))}
       </div>
        <span className="text-sm font-medium text-foreground/80">{rating.toFixed(1)}</span>
