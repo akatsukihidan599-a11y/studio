@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -169,7 +170,7 @@ export default function Home() {
                       </SelectTrigger>
                       <SelectContent>
                         {ageRatings.map(ar => <SelectItem key={ar} value={ar}>{ar}</SelectItem>)}
-                      </Content>
+                      </SelectContent>
                     </Select>
                   </div>
                 </div>
