@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -34,7 +36,6 @@ const GlassmorphicCard = ({ children, className }: { children: React.ReactNode, 
     {children}
   </Card>
 );
-
 
 export default function Home() {
   const [genre, setGenre] = useState("");
@@ -80,21 +81,34 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
+    <main className="min-h-screen w-full flex flex-col items-center justify-start p-4 sm:p-6 lg:p-8">
       <div className="w-full max-w-6xl mx-auto">
         {!showResults ? (
-          <div className="flex flex-col items-center text-center">
-            <div className="mb-12">
-               <div className="inline-flex items-center justify-center p-3 bg-primary/10 rounded-full mb-6 border border-primary/20">
-                  <Film className="w-10 h-10 text-primary" />
-              </div>
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-pink-500">AniRecs</h1>
-              <p className="text-muted-foreground mt-4 text-lg md:text-xl max-w-2xl">
-                Your AI-powered guide to the world of anime. Discover shows perfectly tailored to your taste.
-              </p>
+          <div className="flex flex-col items-center text-center space-y-12">
+            <div className="w-full relative h-64 md:h-80 rounded-2xl overflow-hidden shadow-2xl shadow-primary/20">
+               <Image
+                 src="https://picsum.photos/1200/400"
+                 alt="Anime Banner"
+                 fill
+                 data-ai-hint="anime landscape"
+                 className="object-cover"
+               />
+               <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center">
+                   <div className="inline-flex items-center justify-center p-3 bg-primary/20 rounded-full mb-4 border border-primary/30">
+                      <Film className="w-10 h-10 text-primary" />
+                  </div>
+                  <h1 className="text-5xl md:text-7xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-pink-500">AniRecs</h1>
+               </div>
+            </div>
+            
+            <div className="max-w-3xl">
+                <h2 className="text-3xl font-bold mb-4 text-center">Welcome to AniRecs!</h2>
+                <p className="text-muted-foreground text-lg text-center">
+                  Discover your next favorite anime! Our recommendation system helps you find anime series and movies tailored to your preferred genre and age group. Simply select your favorite genre and age range to get personalized anime recommendations with ratings and descriptions.
+                </p>
             </div>
 
-            <GlassmorphicCard className="w-full max-w-2xl">
+            <GlassmorphicCard className="w-full max-w-3xl">
               <CardHeader>
                 <CardTitle className="text-2xl font-semibold">Find Your Perfect Anime</CardTitle>
                 <CardDescription>
@@ -167,3 +181,4 @@ export default function Home() {
     </main>
   );
 }
+
