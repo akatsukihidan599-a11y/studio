@@ -94,6 +94,7 @@ export default function Home() {
     const isLiked = likedAnimeIds.has(anime.animeId);
 
     // Optimistic UI update
+    const originalLikedIds = likedAnimeIds;
     const newLikedIds = new Set(likedAnimeIds);
     if (isLiked) {
       newLikedIds.delete(anime.animeId);
@@ -124,7 +125,7 @@ export default function Home() {
         variant: "destructive",
       });
        // Revert optimistic update on error
-      setLikedAnimeIds(likedAnimeIds);
+      setLikedAnimeIds(originalLikedIds);
     }
   };
 
