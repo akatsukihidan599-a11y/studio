@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -11,7 +11,6 @@ import AnimeCard from '@/components/anime-card';
 import { useToast } from "@/hooks/use-toast";
 import { Frown, Loader2, Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { addLikedAnime, getLikedAnime, removeLikedAnime } from '@/services/likes-actions';
 
 const genres = ["Action", "Romance", "Comedy", "Slice of Life", "Horror", "Fantasy", "Sci-Fi", "Thriller"];
 const ageRatings = ["10-14", "15-18", "18+"];
@@ -38,73 +37,8 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   
-  const [likedAnime, setLikedAnime] = useState<Map<string, Anime>>(new Map());
-  const [processingLike, setProcessingLike] = useState<Set<string>>(new Set());
-
   const { toast } = useToast();
 
-  useEffect(() => {
-    const fetchLikedAnime = async () => {
-      try {
-        const liked = await getLikedAnime();
-        setLikedAnime(new Map(liked.map(anime => [anime.animeId, anime])));
-      } catch (error) {
-        toast({
-          title: "Could not fetch My List",
-          description: "There was an error fetching your liked anime. Please try again later.",
-          variant: "destructive",
-        });
-      }
-    };
-    fetchLikedAnime();
-  }, [toast]);
-
-  const handleLikeToggle = async (anime: Anime, isLiked: boolean) => {
-    setProcessingLike(prev => new Set(prev).add(anime.animeId));
-
-    const optimisticLikedAnime = new Map(likedAnime);
-    if (isLiked) {
-      const docId = optimisticLikedAnime.get(anime.animeId)?.id;
-      if (docId) optimisticLikedAnime.delete(anime.animeId);
-    } else {
-      optimisticLikedAnime.set(anime.animeId, { ...anime, id: 'temp-id' });
-    }
-    setLikedAnime(optimisticLikedAnime);
-
-    try {
-      if (isLiked) {
-        const docId = likedAnime.get(anime.animeId)?.id;
-        if (docId) {
-          await removeLikedAnime(docId);
-          toast({ title: "Removed from My List", description: `${anime.title} has been removed from your list.` });
-        }
-      } else {
-        const newId = await addLikedAnime(anime);
-        setLikedAnime(prev => {
-            const newMap = new Map(prev);
-            newMap.set(anime.animeId, { ...anime, id: newId });
-            return newMap;
-        });
-        toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
-      }
-    } catch (error) {
-      console.error("Failed to update like status:", error);
-      toast({
-        title: "Something went wrong",
-        description: `Could not update your list. Please try again.`,
-        variant: "destructive",
-      });
-      // Revert UI change
-      setLikedAnime(likedAnime);
-    } finally {
-      setProcessingLike(prev => {
-        const newSet = new Set(prev);
-        newSet.delete(anime.animeId);
-        return newSet;
-      });
-    }
-  };
-  
   const handleGetRecommendations = () => {
     if (!genre || !ageRating) {
       toast({
@@ -214,9 +148,6 @@ export default function Home() {
                   <AnimeCard 
                     key={anime.animeId} 
                     anime={anime}
-                    isLiked={likedAnime.has(anime.animeId)}
-                    onLikeToggle={handleLikeToggle}
-                    isProcessing={processingLike.has(anime.animeId)}
                   />
                 ))}
               </div>
