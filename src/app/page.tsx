@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -93,8 +92,7 @@ export default function Home() {
   const handleLikeToggle = async (anime: Anime) => {
     const isLiked = likedAnimeIds.has(anime.animeId);
 
-    // Optimistic UI update
-    const originalLikedIds = likedAnimeIds;
+    const originalLikedIds = new Set(likedAnimeIds);
     const newLikedIds = new Set(likedAnimeIds);
     if (isLiked) {
       newLikedIds.delete(anime.animeId);
@@ -124,7 +122,6 @@ export default function Home() {
         description: "Failed to update your list. Please try again.",
         variant: "destructive",
       });
-       // Revert optimistic update on error
       setLikedAnimeIds(originalLikedIds);
     }
   };
