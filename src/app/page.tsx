@@ -1,12 +1,11 @@
 
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getAnimeRecommendations } from '@/services/anime-service';
-import { getLikedAnime, addLikedAnime, removeLikedAnime } from '@/services/likes-actions';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
 import { useToast } from "@/hooks/use-toast";
@@ -38,37 +37,9 @@ export default function Home() {
   const [genre, setGenre] = useState("");
   const [ageRating, setAgeRating] = useState("");
   const [recommendations, setRecommendations] = useState<Anime[]>([]);
-  const [likedAnime, setLikedAnime] = useState<Map<string, Anime>>(new Map());
   const [isLoading, setIsLoading] = useState(false);
-  const [isLiking, setIsLiking] = useState<Set<string>>(new Set());
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
-  
-  const likeDebounceTimeout = useRef<NodeJS.Timeout | null>(null);
-
-  const fetchLikedAnime = useCallback(async () => {
-    try {
-      const liked = await getLikedAnime();
-      const likedMap = new Map<string, Anime>();
-      liked.forEach(anime => {
-        if(anime.title) {
-          likedMap.set(anime.title, anime);
-        }
-      });
-      setLikedAnime(likedMap);
-    } catch (error) {
-      console.error("Failed to fetch liked anime:", error);
-      toast({
-        title: "Could not fetch your list",
-        description: "There was a problem fetching your liked anime. Please refresh the page.",
-        variant: "destructive"
-      });
-    }
-  }, [toast]);
-
-  useEffect(() => {
-    fetchLikedAnime();
-  }, [fetchLikedAnime]);
 
   const handleGetRecommendations = () => {
     if (!genre || !ageRating) {
@@ -104,68 +75,6 @@ export default function Home() {
     setRecommendations([]);
     setGenre("");
     setAgeRating("");
-  };
-
-  const isLiked = (animeTitle: string) => {
-    return likedAnime.has(animeTitle);
-  }
-
-  const handleLikeToggle = (anime: Anime) => {
-    if (isLiking.has(anime.title)) return;
-
-    const originalLikedAnime = new Map(likedAnime);
-    const alreadyLiked = originalLikedAnime.get(anime.title);
-
-    // Optimistic UI update
-    const newLikedMap = new Map(originalLikedAnime);
-    if (alreadyLiked) {
-      newLikedMap.delete(anime.title);
-    } else {
-      // Use a temporary ID for the optimistic state
-      newLikedMap.set(anime.title, { ...anime, id: 'temp-id' });
-    }
-    setLikedAnime(newLikedMap);
-    setIsLiking(prev => new Set(prev).add(anime.title));
-
-    // Debounce the database call
-    if (likeDebounceTimeout.current) {
-        clearTimeout(likeDebounceTimeout.current);
-    }
-
-    likeDebounceTimeout.current = setTimeout(async () => {
-      try {
-        if (alreadyLiked && alreadyLiked.id) {
-          await removeLikedAnime(alreadyLiked.id);
-          toast({ title: "Removed from My List", description: `${anime.title} has been removed from your list.` });
-        } else {
-          const newId = await addLikedAnime(anime);
-          // After successful add, update the map with the real ID
-          // This ensures subsequent 'unlike' actions have the correct doc ID
-          setLikedAnime(prev => {
-              const finalMap = new Map(prev);
-              const newLikedAnime = { ...anime, id: newId };
-              finalMap.set(anime.title, newLikedAnime);
-              return finalMap;
-          });
-          toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
-        }
-      } catch (error) {
-        console.error("Error toggling like:", error);
-        // Revert UI on error
-        setLikedAnime(originalLikedAnime);
-        toast({
-            title: "An Error Occurred",
-            description: "Failed to update your list. Please try again.",
-            variant: "destructive",
-        });
-      } finally {
-        setIsLiking(prev => {
-            const newSet = new Set(prev);
-            newSet.delete(anime.title);
-            return newSet;
-        });
-      }
-    }, 300); // 300ms debounce delay
   };
 
   return (
@@ -241,8 +150,6 @@ export default function Home() {
                   <AnimeCard 
                     key={anime.malURL || anime.title} 
                     anime={anime} 
-                    isLiked={isLiked(anime.title)}
-                    onLikeToggle={() => handleLikeToggle(anime)}
                   />
                 ))}
               </div>

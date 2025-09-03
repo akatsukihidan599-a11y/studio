@@ -7,18 +7,13 @@ import { Badge } from "@/components/ui/badge";
 import StarRating from "@/components/star-rating";
 import type { Anime } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Heart, X } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Skeleton } from './ui/skeleton';
+import { ArrowUpRight } from "lucide-react";
 
 interface AnimeCardProps {
   anime: Anime;
-  isLiked?: boolean;
-  onLikeToggle?: () => void;
-  onRemove?: () => void;
 }
 
-const AnimeCard = ({ anime, isLiked, onLikeToggle, onRemove }: AnimeCardProps) => {
+const AnimeCard = ({ anime }: AnimeCardProps) => {
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl dark:hover:shadow-2xl hover:-translate-y-2 bg-card hover:border-primary/30 shadow-md dark:shadow-none">
       <CardHeader className="relative p-0">
@@ -39,18 +34,6 @@ const AnimeCard = ({ anime, isLiked, onLikeToggle, onRemove }: AnimeCardProps) =
               <Badge variant="outline" className="font-sans text-white border-white/50">{anime.ageRating}</Badge>
             </div>
         </div>
-
-        {onLikeToggle && (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="absolute top-2 right-2 h-10 w-10 rounded-full bg-black/30 hover:bg-black/60 text-white"
-            onClick={onLikeToggle}
-          >
-            <Heart className={cn("h-5 w-5 transition-all", isLiked ? 'text-red-500 fill-red-500' : 'text-white')} />
-            <span className="sr-only">Like</span>
-          </Button>
-        )}
       </CardHeader>
       <CardContent className="p-6 pt-4 space-y-3 flex flex-col flex-grow">
         <StarRating rating={anime.rating} />
@@ -65,12 +48,6 @@ const AnimeCard = ({ anime, isLiked, onLikeToggle, onRemove }: AnimeCardProps) =
               View on MyAnimeList
               <ArrowUpRight className="ml-2 h-4 w-4" />
             </Link>
-          </Button>
-        )}
-        {onRemove && (
-          <Button variant="destructive" size="sm" className="w-full" onClick={onRemove}>
-            Remove from list
-            <X className="ml-2 h-4 w-4" />
           </Button>
         )}
       </CardFooter>

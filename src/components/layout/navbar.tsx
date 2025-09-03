@@ -27,14 +27,6 @@ export default function Navbar() {
               AniRecs
             </span>
           </Link>
-          <nav className="flex items-center gap-6 text-sm">
-            <Link
-              href="/my-list"
-              className="text-foreground/60 transition-colors hover:text-foreground/80"
-            >
-              My List
-            </Link>
-          </nav>
         </div>
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
           <div className="w-full flex-1 md:w-auto md:flex-none">
