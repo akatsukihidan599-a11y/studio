@@ -4,8 +4,7 @@ import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { filterAnimeRecommendations } from '@/ai/flows/filter-anime-recommendations';
-import { animeList as allAnime } from '@/lib/anime-data';
+import { getAnimeRecommendations } from '@/services/anime-service';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
 import { useToast } from "@/hooks/use-toast";
@@ -32,7 +31,7 @@ const CardSkeleton = () => (
 export default function Home() {
   const [genre, setGenre] = useState("");
   const [ageRating, setAgeRating] = useState("");
-  const [recommendations, setRecommendations] = useState<Omit<Anime, 'imageURL'>[]>([]);
+  const [recommendations, setRecommendations] = useState<Anime[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
@@ -50,11 +49,7 @@ export default function Home() {
     setIsLoading(true);
     setShowResults(true);
     try {
-      const result = await filterAnimeRecommendations({
-        genre,
-        ageRating,
-        animeList: allAnime,
-      });
+      const result = await getAnimeRecommendations(genre, ageRating);
       setRecommendations(result);
     } catch (error) {
       console.error("Error fetching recommendations:", error);
@@ -81,7 +76,7 @@ export default function Home() {
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight">Anime Suggester</h1>
-          <p className="text-muted-foreground mt-2 text-lg">Find your next favorite show with AI</p>
+          <p className="text-muted-foreground mt-2 text-lg">Find your next favorite show</p>
         </header>
 
         {!showResults ? (
