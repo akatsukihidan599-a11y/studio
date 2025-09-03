@@ -12,7 +12,7 @@ interface AnimeCardProps {
 
 const AnimeCard = ({ anime }: AnimeCardProps) => {
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2 bg-card/50 backdrop-blur-lg border border-border/20 hover:border-primary/50">
+    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl dark:hover:shadow-2xl hover:-translate-y-2 bg-background/50 dark:bg-card/50 dark:backdrop-blur-lg border dark:border-border/20 hover:border-primary/30 dark:hover:border-primary/50 shadow-md">
       <CardHeader>
         <CardTitle className="text-xl font-bold">{anime.title}</CardTitle>
         <div className="flex items-center justify-between gap-2 text-sm pt-2">

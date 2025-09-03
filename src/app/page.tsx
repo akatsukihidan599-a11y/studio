@@ -17,22 +17,22 @@ const genres = ["Action", "Romance", "Comedy", "Slice of Life", "Horror", "Fanta
 const ageRatings = ["10-14", "15-18", "18+"];
 
 const CardSkeleton = () => (
-  <Card className="w-full overflow-hidden bg-card/50 backdrop-blur-lg border-border/10">
+  <Card className="w-full overflow-hidden bg-background/50 dark:bg-card/50 dark:backdrop-blur-lg border dark:border-border/10">
     <div className="p-6 space-y-4">
-      <Skeleton className="h-6 w-3/4 bg-muted" />
+      <Skeleton className="h-6 w-3/4" />
       <div className="flex justify-between">
-        <Skeleton className="h-5 w-1/3 bg-muted" />
-        <Skeleton className="h-5 w-1/4 bg-muted" />
+        <Skeleton className="h-5 w-1/3" />
+        <Skeleton className="h-5 w-1/4" />
       </div>
-      <Skeleton className="h-5 w-1/2 bg-muted" />
-      <Skeleton className="h-20 w-full bg-muted" />
-      <Skeleton className="h-10 w-full bg-muted" />
+      <Skeleton className="h-5 w-1/2" />
+      <Skeleton className="h-20 w-full" />
+      <Skeleton className="h-10 w-full" />
     </div>
   </Card>
 );
 
 const GlassmorphicCard = ({ children, className }: { children: React.ReactNode, className?: string }) => (
-  <Card className={`bg-card/50 backdrop-blur-lg border border-border/20 shadow-2xl shadow-black/20 ${className}`}>
+  <Card className={`bg-background/50 dark:bg-card/50 dark:backdrop-blur-lg border dark:border-border/20 shadow-lg dark:shadow-2xl dark:shadow-black/20 ${className}`}>
     {children}
   </Card>
 );

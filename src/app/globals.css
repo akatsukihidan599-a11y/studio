@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 220 20% 98%;
     --foreground: 224 71.4% 4.1%;
     --card: 0 0% 100%;
     --card-foreground: 224 71.4% 4.1%;
@@ -63,7 +63,7 @@
   }
 }
 
-body::before {
+.dark body::before {
   content: '';
   position: fixed;
   top: 0;
@@ -74,10 +74,6 @@ body::before {
     radial-gradient(circle at 80% 70%, hsl(280, 80%, 30% / 0.1), transparent 30%);
   z-index: -1;
   pointer-events: none;
-  opacity: 0;
+  opacity: 1;
   transition: opacity 0.5s ease-in-out;
-}
-
-.dark body::before {
-    opacity: 1;
 }
