@@ -32,7 +32,7 @@ export function listenToLikedAnime(
     },
     (error) => {
       console.error("Error listening to liked anime:", error);
-      // Check if the error message suggests a missing index
+      // Check if the error message suggests a missing index or permission denied
       if (error.message.includes("indexes")) {
         console.error(
           "Firestore index missing. Please create a composite index for the 'myList' collection on 'timestamp' descending."
@@ -42,7 +42,17 @@ export function listenToLikedAnime(
             "Database requires a new index. Please check the server logs for instructions on how to create it in the Firebase console."
           )
         );
-      } else {
+      } else if (error.message.toLowerCase().includes('permission_denied')) {
+        console.error(
+          "Firestore permission denied. Please check your Firestore security rules."
+        );
+         onError(
+          new Error(
+            "Permission denied. Please check your Firestore security rules to allow reads from the 'myList' collection. You may need to enable the Firestore API in your Google Cloud project."
+          )
+        );
+      }
+      else {
         onError(error);
       }
     }
