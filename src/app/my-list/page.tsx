@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { getLikedAnime, removeLikedAnime } from '@/services/likes-service';
 import type { Anime } from '@/lib/types';
 import AnimeCard from '@/components/anime-card';
-import { Frown } from "lucide-react";
+import { Frown, Loader2 } from "lucide-react";
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { Card } from '@/components/ui/card';
@@ -55,19 +55,25 @@ export default function MyListPage() {
     fetchLiked();
   }, [fetchLiked]);
 
-  const handleRemove = async (anime: Anime) => {
-    if (!anime.id) return;
+  const handleRemove = async (animeToRemove: Anime) => {
+    if (!animeToRemove.id) return;
+
+    const originalLikedAnime = [...likedAnime];
+    // Optimistically update the UI
+    setLikedAnime(prevLikedAnime => prevLikedAnime.filter(a => a.id !== animeToRemove.id));
+
     try {
-      await removeLikedAnime(anime.id);
-      setLikedAnime(prevLikedAnime => prevLikedAnime.filter(a => a.id !== anime.id));
-      toast({ title: "Removed from My List", description: `${anime.title} has been removed.` });
+      await removeLikedAnime(animeToRemove.id);
+      toast({ title: "Removed from My List", description: `${animeToRemove.title} has been removed.` });
     } catch (error) {
       console.error("Error removing anime:", error);
       toast({
         title: "An Error Occurred",
-        description: `Failed to remove ${anime.title}. Please try again.`,
+        description: `Failed to remove ${animeToRemove.title}. Please try again.`,
         variant: "destructive",
       });
+      // Revert the UI if the operation fails
+      setLikedAnime(originalLikedAnime);
     }
   };
 

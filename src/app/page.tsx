@@ -110,23 +110,31 @@ export default function Home() {
   }
 
   const handleLikeToggle = async (anime: Anime) => {
-    const alreadyLiked = likedAnime.get(anime.title);
+    const originalLikedAnime = new Map(likedAnime);
+    const alreadyLiked = originalLikedAnime.get(anime.title);
+
+    // Optimistic UI update
+    const newLikedMap = new Map(originalLikedAnime);
+    if (alreadyLiked) {
+      newLikedMap.delete(anime.title);
+    } else {
+      newLikedMap.set(anime.title, { ...anime, id: 'temp-id' }); // Use a temporary ID
+    }
+    setLikedAnime(newLikedMap);
     
     try {
       if (alreadyLiked && alreadyLiked.id) {
         await removeLikedAnime(alreadyLiked.id);
-        // Optimistically update UI
-        setLikedAnime(prev => {
-          const newMap = new Map(prev);
-          newMap.delete(anime.title);
-          return newMap;
-        });
         toast({ title: "Removed from My List", description: `${anime.title} has been removed from your list.` });
       } else {
         const newId = await addLikedAnime(anime);
-        const newLikedAnime = { ...anime, id: newId };
-        // Optimistically update UI
-        setLikedAnime(prev => new Map(prev).set(anime.title, newLikedAnime));
+        // After successful add, update the map with the real ID
+        setLikedAnime(prev => {
+            const finalMap = new Map(prev);
+            const newLikedAnime = { ...anime, id: newId };
+            finalMap.set(anime.title, newLikedAnime);
+            return finalMap;
+        });
         toast({ title: "Added to My List", description: `${anime.title} has been added to your list.` });
       }
     } catch (error) {
@@ -136,8 +144,8 @@ export default function Home() {
           description: "Failed to update your list. Please try again.",
           variant: "destructive",
       });
-       // Revert optimistic update on error
-      await fetchLikedAnime();
+      // Revert optimistic update on error
+      setLikedAnime(originalLikedAnime);
     }
   };
 
