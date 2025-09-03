@@ -67,8 +67,21 @@ const filterAnimeRecommendationsFlow = ai.defineFlow(
     inputSchema: FilterAnimeRecommendationsInputSchema,
     outputSchema: FilterAnimeRecommendationsOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
+  async (input, streamingCallback) => {
+    const maxRetries = 3;
+    for (let i = 0; i < maxRetries; i++) {
+      try {
+        const {output} = await prompt(input);
+        return output!;
+      } catch (e) {
+        if (i < maxRetries - 1) {
+          await new Promise(resolve => setTimeout(resolve, 2000)); // Wait 2 seconds before retrying
+        } else {
+          throw e;
+        }
+      }
+    }
+    // Should be unreachable
+    return [];
   }
 );
