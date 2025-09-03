@@ -136,7 +136,7 @@ export default function Home() {
               </div>
             ) : recommendations.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {recommendations.map((anime) => <AnimeCard key={anime.title} anime={anime} />)}
+                {recommendations.map((anime) => <AnimeCard key={anime.malURL || anime.title} anime={anime} />)}
               </div>
             ) : (
               <div className="text-center py-20 bg-card rounded-lg">
