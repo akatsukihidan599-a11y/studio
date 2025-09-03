@@ -28,7 +28,7 @@ const FilterAnimeRecommendationsInputSchema = z.object({
 });
 export type FilterAnimeRecommendationsInput = z.infer<typeof FilterAnimeRecommendationsInputSchema>;
 
-const FilterAnimeRecommendationsOutputSchema = z.array(AnimeSchema).describe('A list of up to 3 anime recommendations.');
+const FilterAnimeRecommendationsOutputSchema = z.array(AnimeSchema).describe('A list of exactly 3 anime recommendations.');
 export type FilterAnimeRecommendationsOutput = z.infer<typeof FilterAnimeRecommendationsOutputSchema>;
 
 export async function filterAnimeRecommendations(input: FilterAnimeRecommendationsInput): Promise<FilterAnimeRecommendationsOutput> {
@@ -39,16 +39,16 @@ const prompt = ai.definePrompt({
   name: 'filterAnimeRecommendationsPrompt',
   input: {schema: FilterAnimeRecommendationsInputSchema},
   output: {schema: FilterAnimeRecommendationsOutputSchema},
-  prompt: `You are an AI anime recommendation expert. Your job is to return a list of up to 3 anime recommendations based on a given genre, age rating, and a list of available anime.
+  prompt: `You are an AI anime recommendation expert. Your job is to return a list of exactly 3 anime recommendations from the provided list based on a given genre and age rating.
 
-The recommendations should be sorted by rating in descending order.
+The recommendations must be sorted by rating in descending order.
 
 1.  **Strictly filter** the animeList to include **only** anime that exactly match the user's selected genre.
-2.  From the genre-filtered list, find anime that also match the user's selected age rating.
-3.  If you find matches for both genre and age rating, return the top 3 highest-rated ones.
-4.  If you find no matches for the selected age rating within the genre-filtered list, return the top 3 highest-rated anime from the genre-filtered list, regardless of their age rating.
+2.  From the genre-filtered list, create a primary list of anime that also match the user's selected age rating.
+3.  If the primary list has 3 or more anime, return the top 3 highest-rated ones.
+4.  If the primary list has fewer than 3 anime, supplement it with the highest-rated anime from the genre-filtered list (regardless of their age rating) that are not already in the primary list, until you have exactly 3 recommendations.
 5.  If there are no anime for the selected genre, return an empty list.
-6.  The final output must only contain anime of the selected genre.
+6.  The final output must only contain anime of the selected genre and must contain exactly 3 anime if any exist for that genre.
 
 Genre: {{{genre}}}
 Age Rating: {{{ageRating}}}
