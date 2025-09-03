@@ -1,7 +1,8 @@
+
 'use server';
 
 /**
- * @fileOverview Filters anime recommendations based on genre and age rating using AI.
+ * @fileOverview Filters anime recommendations based on genre and age rating.
  *
  * - filterAnimeRecommendations - A function that filters anime recommendations.
  * - FilterAnimeRecommendationsInput - The input type for the filterAnimeRecommendations function.
@@ -21,6 +22,7 @@ const AnimeSchema = z.object({
   description: z.string(),
   imageURL: z.string(),
   malURL: z.string().optional(),
+  id: z.string().optional(),
 });
 
 const FilterAnimeRecommendationsInputSchema = z.object({
@@ -32,30 +34,11 @@ export type FilterAnimeRecommendationsInput = z.infer<typeof FilterAnimeRecommen
 const FilterAnimeRecommendationsOutputSchema = z.array(AnimeSchema).describe('A list of up to 3 anime recommendations.');
 export type FilterAnimeRecommendationsOutput = z.infer<typeof FilterAnimeRecommendationsOutputSchema>;
 
+
 export async function filterAnimeRecommendations(input: FilterAnimeRecommendationsInput): Promise<FilterAnimeRecommendationsOutput> {
   return filterAnimeRecommendationsFlow(input);
 }
 
-const RecommendationTitlesSchema = z.object({
-  titles: z.array(z.string()).describe('A list of up to 3 anime titles.'),
-});
-
-const prompt = ai.definePrompt({
-  name: 'filterAnimeRecommendationsPrompt',
-  input: {schema: FilterAnimeRecommendationsInputSchema.extend({ animeList: z.array(AnimeSchema) })},
-  output: {schema: RecommendationTitlesSchema},
-  prompt: `You are an AI anime recommendation expert. Your job is to return a list of up to 3 anime titles from the provided list that best match the given genre and age rating.
-
-Only return anime that strictly match the provided genre and age rating. Sort the results by rating in descending order.
-
-Genre: {{{genre}}}
-Age Rating: {{{ageRating}}}
-
-Here is the list of anime to filter from:
-{{#each animeList}}
-- Title: {{this.title}}, Genre: {{this.genre}}, Age Rating: {{this.ageRating}}, Rating: {{this.rating}}
-{{/each}}`,
-});
 
 const filterAnimeRecommendationsFlow = ai.defineFlow(
   {
@@ -63,22 +46,12 @@ const filterAnimeRecommendationsFlow = ai.defineFlow(
     inputSchema: FilterAnimeRecommendationsInputSchema,
     outputSchema: FilterAnimeRecommendationsOutputSchema,
   },
-  async (input) => {
-    const relevantAnime = animeList.filter(anime => anime.genre === input.genre && anime.ageRating === input.ageRating);
+  async ({ genre, ageRating }) => {
     
-    if (relevantAnime.length === 0) {
-      return [];
-    }
-
-    const { output } = await prompt({ ...input, animeList: relevantAnime });
-    
-    if (!output || !output.titles) {
-      return [];
-    }
-
-    const recommendedAnime = output.titles
-      .map(title => animeList.find(anime => anime.title === title))
-      .filter((anime): anime is Anime => !!anime);
+    const recommendedAnime = animeList
+      .filter(anime => anime.genre === genre && anime.ageRating === ageRating)
+      .sort((a, b) => b.rating - a.rating)
+      .slice(0, 3);
       
     return recommendedAnime;
   }
